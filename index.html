@@ -131,6 +131,7 @@
                 <li><a href="#" onclick="switchView('new-request', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-plus-circle w-6 mr-3"></i><span>แจ้งงานใหม่</span></a></li>
                 <li id="menu-approve" class="hidden"><a href="#" onclick="switchView('approve', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-check-double w-6 mr-3"></i><span>อนุมัติงาน</span></a></li>
                 <li><a href="#" onclick="switchView('accept-job', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-hand-holding-hand w-6 mr-3"></i><span>รับงาน</span></a></li>
+                <li id="menu-edit-ticket" class="hidden"><a href="#" onclick="switchView('edit-ticket-list', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-pen-to-square w-6 mr-3"></i><span>แก้ไขใบงาน</span></a></li>
                 <li><a href="#" onclick="switchView('download', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-file-arrow-down w-6 mr-3"></i><span>ดาวโหลดเอกสาร</span></a></li>
                 <li><a href="#" onclick="switchView('history', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-clock-rotate-left w-6 mr-3"></i><span>ประวัติการแจ้งงาน</span></a></li>
                 <li><a href="#" onclick="switchView('settings', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-gear w-6 mr-3"></i><span>ตั้งค่า</span></a></li>
@@ -222,6 +223,7 @@
                     <h2 id="tf-title" class="text-2xl font-bold mb-6 text-gray-800">ฟอร์มแจ้งงาน</h2>
                     
                     <form onsubmit="submitTicket(event)">
+                        <input type="hidden" id="tf-edit-id">
                         <input type="hidden" id="tf-category">
                         
                         <!-- เลขที่เอกสาร (แสดงสถานะสร้างอัตโนมัติ) -->
@@ -763,7 +765,52 @@
                     </div>
                 </div>
             </div>
-            <div id="view-accept-job" class="view-section hidden"><div class="bg-white p-8 rounded-xl border text-center text-gray-400 mt-4"><i class="fa-solid fa-handshake text-5xl mb-4 text-gray-300"></i><p>ไม่มีงานที่รอรับ</p></div></div>
+            <!-- รับงาน (Accept Job) -->
+            <div id="view-accept-job" class="view-section hidden">
+                <h2 class="text-xl md:text-2xl font-bold mb-6">รายการจ่ายงาน (รอรับงาน)</h2>
+                <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto custom-scrollbar">
+                        <table class="w-full text-left border-collapse min-w-[900px]">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-100">
+                                    <th class="p-4 font-semibold text-sm text-gray-600">เลขที่เอกสาร</th>
+                                    <th class="p-4 font-semibold text-sm text-gray-600">วันที่แจ้ง</th>
+                                    <th class="p-4 font-semibold text-sm text-gray-600">ผู้แจ้ง / แผนก / สาขา</th>
+                                    <th class="p-4 font-semibold text-sm text-gray-600">ประเภทงาน</th>
+                                    <th class="p-4 font-semibold text-sm text-gray-600">รายละเอียด</th>
+                                    <th class="p-4 font-semibold text-sm text-gray-600 text-center">การดำเนินการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="acceptJobTableBody" class="divide-y divide-gray-100 text-sm">
+                                <!-- Jobs will be listed here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- แก้ไขใบงานที่โดนตีกลับ (Edit Returned Ticket List) -->
+            <div id="view-edit-ticket-list" class="view-section hidden">
+                <h2 class="text-xl md:text-2xl font-bold mb-6">แก้ไขใบงานที่ถูกตีกลับ</h2>
+                <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto custom-scrollbar">
+                        <table class="w-full text-left border-collapse min-w-[900px]">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-100">
+                                    <th class="p-4 font-semibold text-sm text-gray-600">เลขที่เอกสาร</th>
+                                    <th class="p-4 font-semibold text-sm text-gray-600">วันที่แจ้ง</th>
+                                    <th class="p-4 font-semibold text-sm text-gray-600">ผู้แจ้ง / แผนก / สาขา</th>
+                                    <th class="p-4 font-semibold text-sm text-gray-600">เหตุผลโดนตีกลับ</th>
+                                    <th class="p-4 font-semibold text-sm text-gray-600 text-center">การดำเนินการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="editTicketTableBody" class="divide-y divide-gray-100 text-sm">
+                                <!-- Returned tickets will be listed here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
             <div id="view-download" class="view-section hidden"><div class="bg-white p-8 rounded-xl border text-center text-gray-400 mt-4"><i class="fa-solid fa-file-pdf text-5xl mb-4 text-gray-300"></i><p>ระบบเอกสาร (เร็วๆ นี้)</p></div></div>
 
         </div>
@@ -809,6 +856,75 @@
             <div class="flex justify-end gap-2">
                 <button onclick="closeCustModal()" class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50">ยกเลิก</button>
                 <button onclick="saveCustomer()" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 shadow-sm">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Approve Preview Modal -->
+    <div id="approvePreviewModal" class="fixed inset-0 z-50 flex items-center justify-center hidden opacity-0 transition-opacity p-4 overflow-y-auto">
+        <div class="absolute inset-0 bg-black bg-opacity-40 backdrop-blur-sm" onclick="closeApprovePreviewModal()"></div>
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-4xl relative z-10 max-h-[90vh] overflow-y-auto custom-scrollbar transform scale-95 transition-transform">
+            <h3 class="text-xl font-bold mb-4 text-gray-800 border-b pb-2 flex items-center gap-2">
+                <i class="fa-solid fa-file-invoice text-blue-600"></i> พรีวิวใบงานแจ้งซ่อม
+            </h3>
+            <div id="approvePreviewContent" class="space-y-6 text-sm">
+                <!-- Content will be generated dynamically -->
+            </div>
+            <div class="flex flex-wrap justify-end gap-3 mt-6 pt-4 border-t">
+                <button id="modal-btn-approve" class="px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold flex items-center gap-2 shadow-sm transition-all"><i class="fa-solid fa-circle-check"></i> อนุมัติ</button>
+                <button id="modal-btn-return" class="px-5 py-2.5 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 font-semibold flex items-center gap-2 shadow-sm transition-all"><i class="fa-solid fa-arrow-rotate-left"></i> ตีกลับแก้ไข</button>
+                <button id="modal-btn-reject" class="px-5 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold flex items-center gap-2 shadow-sm transition-all"><i class="fa-solid fa-circle-xmark"></i> ไม่อนุมัติ</button>
+                <button onclick="closeApprovePreviewModal()" class="px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-semibold transition-colors">ปิด</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assign Job Modal -->
+    <div id="assignJobModal" class="fixed inset-0 z-[60] flex items-center justify-center hidden opacity-0 transition-opacity p-4">
+        <div class="absolute inset-0 bg-black bg-opacity-40 backdrop-blur-sm" onclick="closeAssignJobModal()"></div>
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md relative z-10 transform scale-95 transition-transform">
+            <h3 class="text-lg font-bold mb-3 text-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-user-plus text-green-600"></i> เลือกผู้มีสิทธิ์รับงานเพื่อจ่ายงาน
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">ระบบคัดเลือกผู้มีสิทธิ์และสิทธิ์ตามแผนก/ประเภทงานแล้ว สามารถเลือกได้หลายคน</p>
+            <div id="assignWorkersList" class="space-y-2 max-h-[300px] overflow-y-auto custom-scrollbar p-1">
+                <!-- Checkboxes will be rendered here -->
+            </div>
+            <div class="flex justify-end gap-2 mt-6 pt-3 border-t">
+                <button onclick="closeAssignJobModal()" class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 font-medium">ยกเลิก</button>
+                <button id="confirmAssignBtn" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium shadow-sm">ยืนยันจ่ายงาน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Return Modal -->
+    <div id="returnModal" class="fixed inset-0 z-[60] flex items-center justify-center hidden opacity-0 transition-opacity p-4">
+        <div class="absolute inset-0 bg-black bg-opacity-40 backdrop-blur-sm" onclick="closeReturnModal()"></div>
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md relative z-10 transform scale-95 transition-transform">
+            <h3 class="text-lg font-bold mb-3 text-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-arrow-rotate-left text-yellow-500"></i> ตีกลับแก้ไขใบงาน
+            </h3>
+            <label class="block text-sm text-gray-600 mb-2">ระบุรายละเอียด/สาเหตุการตีกลับเพื่อให้แก้ไข <span class="text-red-500">*</span></label>
+            <textarea id="returnDetailsInput" rows="4" class="w-full border rounded-lg px-4 py-2 mb-4 outline-none focus:ring-2 focus:ring-yellow-500 border-gray-300 placeholder-gray-400" placeholder="ระบุสิ่งที่ต้องการให้แก้ไข..."></textarea>
+            <div class="flex justify-end gap-2 pt-3 border-t">
+                <button onclick="closeReturnModal()" class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 font-medium">ยกเลิก</button>
+                <button id="confirmReturnBtn" class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 font-medium shadow-sm">ยืนยันการตีกลับ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reject Modal -->
+    <div id="rejectModal" class="fixed inset-0 z-[60] flex items-center justify-center hidden opacity-0 transition-opacity p-4">
+        <div class="absolute inset-0 bg-black bg-opacity-40 backdrop-blur-sm" onclick="closeRejectModal()"></div>
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md relative z-10 transform scale-95 transition-transform">
+            <h3 class="text-lg font-bold mb-3 text-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-circle-xmark text-red-600"></i> ไม่อนุมัติใบงาน
+            </h3>
+            <label class="block text-sm text-gray-600 mb-2">ระบุเหตุผลไม่อนุมัติ <span class="text-red-500">*</span></label>
+            <textarea id="rejectReasonInput" rows="4" class="w-full border rounded-lg px-4 py-2 mb-4 outline-none focus:ring-2 focus:ring-red-500 border-gray-300 placeholder-gray-400" placeholder="ระบุเหตุผลการไม่อนุมัติใบงาน..."></textarea>
+            <div class="flex justify-end gap-2 pt-3 border-t">
+                <button onclick="closeRejectModal()" class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 font-medium">ยกเลิก</button>
+                <button id="confirmRejectBtn" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium shadow-sm">ยืนยันไม่อนุมัติ</button>
             </div>
         </div>
     </div>
@@ -1021,6 +1137,15 @@
                 } else {
                     if (menuApprove) menuApprove.classList.add('hidden');
                 }
+
+                // ซ่อน/แสดง เมนูแก้ไขใบงาน (สำหรับใบงานที่โดนตีกลับแก้ไข)
+                const menuEditTicket = document.getElementById('menu-edit-ticket');
+                const hasReturnedTickets = db.tickets.some(t => t.status === 'ตีกลับแก้ไข' && (t.creatorId === currentUser.id || t.reqDept === currentUser.dept));
+                if (hasReturnedTickets) {
+                    if (menuEditTicket) menuEditTicket.classList.remove('hidden');
+                } else {
+                    if (menuEditTicket) menuEditTicket.classList.add('hidden');
+                }
                 
                 // จำกัดสิทธิ์การแสดงผลเมนูตั้งค่า
                 const isAdminOrManager = currentUser.role === 'Admin' || currentUser.role === 'Manager';
@@ -1041,6 +1166,7 @@
             renderHistory();
             renderCustomers();
             renderDropdowns();
+            renderAcceptJobList();
             initTicketCanvas();
             initPiCanvas();
         }
@@ -1069,10 +1195,14 @@
             
             if (viewId === 'approve') {
                 renderApproveList();
+            } else if (viewId === 'edit-ticket-list') {
+                renderEditTicketList();
+            } else if (viewId === 'accept-job') {
+                renderAcceptJobList();
             }
 
             // ดึงข้อมูลล่าสุดในพื้นหลังและอัปเดต UI หลังจากเปลี่ยนหน้าแล้ว
-            const dataViews = ['dashboard', 'approve', 'accept-job', 'history', 'customers', 'dropdowns', 'user-roles'];
+            const dataViews = ['dashboard', 'approve', 'edit-ticket-list', 'accept-job', 'history', 'customers', 'dropdowns', 'user-roles'];
             if (dataViews.includes(viewId)) {
                 showGlobalLoader();
                 try {
@@ -1087,6 +1217,12 @@
                         // เรนเดอร์ตารางอนุมัติซ้ำอีกครั้งหากยังคงเปิดหน้านี้อยู่
                         if (viewId === 'approve' && !document.getElementById('view-approve').classList.contains('hidden')) {
                             renderApproveList();
+                        }
+                        if (viewId === 'edit-ticket-list' && !document.getElementById('view-edit-ticket-list').classList.contains('hidden')) {
+                            renderEditTicketList();
+                        }
+                        if (viewId === 'accept-job' && !document.getElementById('view-accept-job').classList.contains('hidden')) {
+                            renderAcceptJobList();
                         }
                     }
                 } catch (err) {
@@ -1396,13 +1532,16 @@
             }
 
             const category = document.getElementById('tf-category').value;
+            const isEdit = document.getElementById('tf-edit-id').value !== "";
+            const ticketId = document.getElementById('tf-edit-id').value;
 
             if (category === 'ช่างโรงงาน') {
                 const file1 = document.getElementById('tf-image-1').files[0];
                 const file2 = document.getElementById('tf-image-2').files[0];
                 const file3 = document.getElementById('tf-image-3').files[0];
                 
-                if (!file1 || !file2 || !file3) {
+                // If not editing, 3 images are strictly required. If editing, we can keep the existing ones
+                if (!isEdit && (!file1 || !file2 || !file3)) {
                      showModalError('แจ้งเตือน', 'กรุณาแนบรูปภาพประกอบงานให้ครบทั้ง 3 ภาพครับ'); 
                      return;
                 }
@@ -1445,6 +1584,7 @@
             
             let data = {
                 userId: currentUser.id, 
+                creatorId: currentUser.id,
                 updateProfileSignature: updateProfileSignature,
                 category: category,
                 detail: document.getElementById('tf-detail').value,
@@ -1455,6 +1595,26 @@
                 reqBranch: document.getElementById('tf-req-branch').value, 
                 reqPhone: document.getElementById('tf-req-phone').value,
             };
+
+            if (isEdit) {
+                data.isEdit = true;
+                data.id = ticketId;
+                
+                // Preserve existing images if not cleared/overwritten
+                const previewImg1 = document.getElementById('preview-img-1');
+                const previewImg2 = document.getElementById('preview-img-2');
+                const previewImg3 = document.getElementById('preview-img-3');
+                
+                if (previewImg1 && !previewImg1.src.startsWith('data:') && previewImg1.src !== '' && !document.getElementById('preview-container-1').classList.contains('hidden')) {
+                    data.imageUrl_1 = previewImg1.src;
+                }
+                if (previewImg2 && !previewImg2.src.startsWith('data:') && previewImg2.src !== '' && !document.getElementById('preview-container-2').classList.contains('hidden')) {
+                    data.imageUrl_2 = previewImg2.src;
+                }
+                if (previewImg3 && !previewImg3.src.startsWith('data:') && previewImg3.src !== '' && !document.getElementById('preview-container-3').classList.contains('hidden')) {
+                    data.imageUrl_3 = previewImg3.src;
+                }
+            }
 
             if (category === 'ช่างซักรีด' || category === 'ทีมผ้า') {
                 if (category === 'ช่างซักรีด') {
@@ -1523,15 +1683,25 @@
                     if(res.updatedUser) {
                         currentUser = res.updatedUser; 
                     }
-                    db.tickets.unshift(res.ticket);
+                    
+                    if (data.isEdit) {
+                        const tIdx = db.tickets.findIndex(t => t.id === res.ticket.id);
+                        if (tIdx !== -1) {
+                            db.tickets[tIdx] = res.ticket;
+                        }
+                    } else {
+                        db.tickets.unshift(res.ticket);
+                    }
+                    
                     updateDashboard(); 
                     renderHistory();
                     
                     document.querySelector('#view-ticket-form form').reset();
+                    document.getElementById('tf-edit-id').value = '';
                     clearTicketSignature();
                     clearPreview(1); clearPreview(2); clearPreview(3);
                     
-                    showModalSuccess('สำเร็จ', `บันทึกรายการแจ้งงานเรียบร้อยแล้ว<br>เลขที่เอกสาร: <span class="font-bold text-blue-600">${res.ticket.id}</span>`);
+                    showModalSuccess('สำเร็จ', data.message || `บันทึกรายการแจ้งงานเรียบร้อยแล้ว<br>เลขที่เอกสาร: <span class="font-bold text-blue-600">${res.ticket.id}</span>`);
                     setTimeout(() => { closeModal(); switchView('history'); }, 3000);
                 } else {
                     showModalError('บันทึกไม่สำเร็จ', res.message);
@@ -1565,8 +1735,19 @@
                     statusColor = 'bg-blue-100 text-blue-800 border-blue-200';
                 } else if (t.status === 'ไม่อนุมัติ') {
                     statusColor = 'bg-red-100 text-red-800 border-red-200';
+                } else if (t.status === 'ตีกลับแก้ไข') {
+                    statusColor = 'bg-orange-100 text-orange-800 border-orange-200';
+                } else if (t.status === 'กำลังดำเนินงาน') {
+                    statusColor = 'bg-indigo-100 text-indigo-800 border-indigo-200';
                 } else if (t.status === 'เสร็จสิ้น') {
                     statusColor = 'bg-green-100 text-green-800 border-green-200';
+                }
+                
+                let extraStatusInfo = '';
+                if (t.status === 'ไม่อนุมัติ' && t.rejectReason) {
+                    extraStatusInfo = `<div class="text-[10px] text-red-600 mt-1 max-w-[150px] truncate font-medium" title="${t.rejectReason}">เหตุผล: ${t.rejectReason}</div>`;
+                } else if (t.status === 'ตีกลับแก้ไข' && t.returnDetails) {
+                    extraStatusInfo = `<div class="text-[10px] text-orange-600 mt-1 max-w-[150px] truncate font-medium" title="${t.returnDetails}">ตีกลับ: ${t.returnDetails}</div>`;
                 }
                 
                 const deleteBtn = canDelete ? 
@@ -1582,7 +1763,10 @@
                         <td class="p-4">${t.category}</td>
                         <td class="p-4 font-medium">${t.topic}</td>
                         <td class="p-4 text-gray-600">${t.location}</td>
-                        <td class="p-4"><span class="px-3 py-1 rounded-full text-xs font-semibold border ${statusColor}">${t.status}</span></td>
+                        <td class="p-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold border ${statusColor}">${t.status}</span>
+                            ${extraStatusInfo}
+                        </td>
                         <td class="p-4 text-center whitespace-nowrap">${previewBtn} ${deleteBtn}</td>
                     </tr>`;
             });
@@ -1677,6 +1861,23 @@
                         background-repeat: no-repeat;
                         background-size: contain;
                     }
+                    .reject-banner {
+                        position: absolute;
+                        top: 35%;
+                        left: 5%;
+                        right: 5%;
+                        text-align: center;
+                        transform: rotate(-25deg);
+                        font-size: 56px;
+                        font-weight: 800;
+                        color: rgba(239, 68, 68, 0.16);
+                        border: 8px solid rgba(239, 68, 68, 0.16);
+                        padding: 15px 30px;
+                        border-radius: 20px;
+                        z-index: 50;
+                        pointer-events: none;
+                        white-space: nowrap;
+                    }
                     @page {
                         size: A4 portrait;
                         margin: 0;
@@ -1716,6 +1917,7 @@
                 <div class="print-page">
                     <!-- ลายน้ำ (Watermark) -->
                     <div class="watermark"></div>
+                    ${ticket.status === 'ไม่อนุมัติ' ? `<div class="reject-banner">ไม่อนุมัติใบงาน</div>` : ''}
                     
                     <div class="relative z-10 flex-grow flex flex-col justify-between">
                         <div class="print-content">
@@ -1765,10 +1967,10 @@
                         </div>
 
                         <div class="mb-6">
-                            <h2 class="text-[12px] font-bold text-sky-900 border-b pb-1 mb-2">ประเภทของงาน / หัวข้อแจ้ง</h2>
+                            <h2 class="text-[12px] font-bold text-sky-900 border-b pb-1 mb-2">ประเภทของงาน</h2>
                             <div class="text-[11px] flex flex-col gap-1.5">
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">หัวข้อ/ประเภทงาน:</span>
+                                    <span class="font-medium text-gray-500 whitespace-nowrap">ประเภทของงาน:</span>
                                     <span class="dotted-line pl-2 font-semibold text-gray-800">${ticket.jobType || ticket.factoryServiceType || ticket.topic || '-'}</span>
                                 </div>
                                 ${ticket.fabricAmount ? `
@@ -1992,64 +2194,9 @@
                     </td>
                     <td class="p-4 max-w-xs truncate" title="${ticket.detail || ''}">${ticket.detail || '-'}</td>
                     <td class="p-4 text-center whitespace-nowrap">
-                        <div class="flex items-center justify-center gap-2">
-                            <button onclick="approveTicket('${ticket.id}')" class="px-3 py-1.5 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium text-xs flex items-center gap-1 shadow-sm transition-all"><i class="fa-solid fa-circle-check"></i> อนุมัติ</button>
-                            <button onclick="rejectTicket('${ticket.id}')" class="px-3 py-1.5 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium text-xs flex items-center gap-1 shadow-sm transition-all"><i class="fa-solid fa-circle-xmark"></i> ไม่อนุมัติ</button>
-                        </div>
+                        <button onclick="previewApproveTicket('${ticket.id}')" class="px-3 py-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold text-xs flex items-center justify-center gap-1.5 mx-auto shadow-sm"><i class="fa-solid fa-eye"></i> พรีวิว</button>
                     </td>
                 </tr>`;
-            });
-        }
-        
-        function approveTicket(ticketId) {
-            showConfirm('อนุมัติใบงาน', `คุณต้องการอนุมัติใบงานเลขที่ <span class="font-bold text-green-600">${ticketId}</span> ใช่หรือไม่?`, () => {
-                showModalLoading('กำลังบันทึก...', 'ระบบกำลังทำการอนุมัติใบงาน');
-                fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: 'updateTicketStatus', ticketId: ticketId, status: 'อนุมัติแล้ว', approverId: currentUser.id })
-                })
-                .then(res => res.json())
-                .then(data => {
-                    closeModal();
-                    if(data.status === 'success') {
-                        db.tickets = data.tickets;
-                        renderApproveList();
-                        updateDashboard();
-                        showModalSuccess('สำเร็จ', 'อนุมัติใบงานเรียบร้อยแล้ว');
-                        setTimeout(() => closeModal(), 1500);
-                    } else {
-                        showModalError('ล้มเหลว', data.message);
-                    }
-                }).catch(err => {
-                    closeModal();
-                    showModalError('ข้อผิดพลาด', err);
-                });
-            });
-        }
-        
-        function rejectTicket(ticketId) {
-            showConfirm('ไม่อนุมัติใบงาน', `คุณต้องการปฏิเสธการอนุมัติใบงานเลขที่ <span class="font-bold text-red-600">${ticketId}</span> ใช่หรือไม่?`, () => {
-                showModalLoading('กำลังบันทึก...', 'ระบบกำลังทำรายการปฏิเสธการอนุมัติ');
-                fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({ action: 'updateTicketStatus', ticketId: ticketId, status: 'ไม่อนุมัติ', approverId: currentUser.id })
-                })
-                .then(res => res.json())
-                .then(data => {
-                    closeModal();
-                    if(data.status === 'success') {
-                        db.tickets = data.tickets;
-                        renderApproveList();
-                        updateDashboard();
-                        showModalSuccess('สำเร็จ', 'ปฏิเสธการอนุมัติเรียบร้อยแล้ว');
-                        setTimeout(() => closeModal(), 1500);
-                    } else {
-                        showModalError('ล้มเหลว', data.message);
-                    }
-                }).catch(err => {
-                    closeModal();
-                    showModalError('ข้อผิดพลาด', err);
-                });
             });
         }
         
@@ -2662,6 +2809,601 @@
                     }, 2000); 
                 } else { showModalError('ไม่สำเร็จ', r.message); }
             }).catch(err => showModalError('ข้อผิดพลาด', err));
+        }
+
+        // ==========================================
+        // ระบบอนุมัติงาน, จัดสรรงาน, ตีกลับแก้ไข และ ไม่อนุมัติ
+        // ==========================================
+        let activeApproveTicketId = null;
+
+        function previewApproveTicket(ticketId) {
+            const ticket = db.tickets.find(t => t.id === ticketId);
+            if (!ticket) {
+                showModalError('ไม่พบข้อมูล', 'ไม่พบข้อมูลใบงานนี้ในระบบ');
+                return;
+            }
+            
+            const formatThaiDate = (dateStr) => {
+                if (!dateStr || dateStr === '-') return '-';
+                try {
+                    const parts = dateStr.split('-');
+                    if (parts.length === 3) {
+                        const year = parseInt(parts[0]);
+                        const month = parseInt(parts[1]) - 1;
+                        const day = parseInt(parts[2]);
+                        const d = new Date(year, month, day);
+                        return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+                    }
+                    const d = new Date(dateStr);
+                    if (!isNaN(d.getTime())) {
+                        return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+                    }
+                } catch (e) {}
+                return dateStr;
+            };
+
+            let detailsHtml = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-b pb-4">
+                    <div>
+                        <span class="text-xs text-gray-500 block">เลขที่เอกสาร</span>
+                        <span class="font-bold text-base text-blue-600">${ticket.id}</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-500 block">วันที่แจ้งงาน</span>
+                        <span class="font-semibold text-gray-800">${ticket.reqDate || '-'}</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-500 block">ผู้แจ้ง</span>
+                        <span class="font-semibold text-gray-800">${ticket.reqName || '-'}</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-500 block">แผนก / สาขา</span>
+                        <span class="font-semibold text-gray-800">${ticket.reqDept || '-'} / ${ticket.reqBranch || '-'}</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-500 block">เบอร์โทรศัพท์ผู้แจ้ง</span>
+                        <span class="font-semibold text-gray-800">${ticket.reqPhone || '-'}</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-500 block">หมวดหมู่แจ้งงาน</span>
+                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700">${ticket.category}</span>
+                    </div>
+                </div>
+
+                <div class="border-b pb-4">
+                    <h4 class="font-bold text-gray-800 mb-2">ประเภทของงาน</h4>
+                    <p class="font-semibold text-gray-700 bg-gray-50 p-2.5 rounded-lg border">${ticket.jobType || ticket.factoryServiceType || ticket.topic || '-'}</p>
+                    ${ticket.fabricAmount ? `<p class="mt-2 text-xs text-gray-600">จำนวนผ้า: <span class="font-bold text-gray-800">${ticket.fabricAmount} ชิ้น</span></p>` : ''}
+                </div>
+            `;
+
+            if (ticket.category === 'ช่างซักรีด' || ticket.category === 'ทีมผ้า') {
+                detailsHtml += `
+                    <div class="border-b pb-4">
+                        <h4 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-map-location-dot text-green-600 mr-1"></i> สถานที่ดำเนินงาน</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-green-50/20 p-3 rounded-lg border border-green-100">
+                            <div class="md:col-span-2"><strong>ชื่อลูกค้า/สถานที่:</strong> ${ticket.custName || '-'}</div>
+                            <div class="md:col-span-2"><strong>ที่อยู่ลูกค้า:</strong> ${ticket.custAddress || '-'}</div>
+                            <div><strong>ผู้ติดต่อหน้างาน:</strong> ${ticket.contactName || '-'} (${ticket.contactPosition || '-'})</div>
+                            <div><strong>เบอร์ติดต่อหน้างาน:</strong> ${ticket.contactPhone || '-'}</div>
+                            <div class="md:col-span-2"><strong>วันที่ต้องการให้ดำเนินการ:</strong> ${formatThaiDate(ticket.opDate)}</div>
+                        </div>
+                    </div>
+                `;
+            } else if (ticket.category === 'ช่างโรงงาน') {
+                detailsHtml += `
+                    <div class="border-b pb-4">
+                        <h4 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-helmet-safety text-orange-600 mr-1"></i> รายละเอียดเครื่องจักร</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-orange-50/20 p-3 rounded-lg border border-orange-100">
+                            <div class="md:col-span-2"><strong>ชื่อลูกค้าผู้สั่งประกอบ:</strong> ${ticket.factoryCustomer || '-'}</div>
+                            <div><strong>กลุ่มเครื่องจักร:</strong> ${ticket.factoryMachineGroup || '-'}</div>
+                            <div><strong>ชื่อเครื่องจักร:</strong> ${ticket.factoryMachineName || '-'}</div>
+                            <div><strong>รุ่นเครื่องจักร:</strong> ${ticket.factoryMachineModel || '-'}</div>
+                            <div><strong>Serial No:</strong> ${ticket.factorySerialNo || '-'}</div>
+                            <div class="md:col-span-2"><strong>การจัดส่งสินค้า:</strong> ${ticket.shippingRequired || '-'}</div>
+                            
+                            ${ticket.shippingRequired === 'มีการจัดส่ง' ? `
+                                <div class="md:col-span-2 border-t pt-2 mt-1">
+                                    <strong>รายละเอียดการจัดส่ง:</strong>
+                                    <div class="mt-1 space-y-1">
+                                        <div><strong>ผู้รับ:</strong> ${ticket.shipName || '-'} (${ticket.shipPhone || '-'})</div>
+                                        <div><strong>สถานที่จัดส่ง:</strong> ${ticket.shipAddress || '-'}</div>
+                                        <div><strong>วันที่ส่งสินค้า:</strong> ${formatThaiDate(ticket.shipDate)}</div>
+                                        <div><strong>หมายเหตุ:</strong> ${ticket.shipNote || '-'}</div>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            } else {
+                detailsHtml += `
+                    <div class="border-b pb-4">
+                        <h4 class="font-bold text-gray-800 mb-3">รายละเอียดสถานที่</h4>
+                        <div class="bg-gray-50 p-3 rounded-lg border text-xs">
+                            <strong>สถานที่ปฏิบัติงาน:</strong> ${ticket.location || '-'}
+                        </div>
+                    </div>
+                `;
+            }
+
+            detailsHtml += `
+                <div class="border-b pb-4">
+                    <h4 class="font-bold text-gray-800 mb-2">รายละเอียดความเสียหาย / ลักษณะของปัญหา (เพิ่มเติม)</h4>
+                    <div class="bg-slate-50 p-4 rounded-lg border text-gray-700 whitespace-pre-wrap leading-relaxed">${ticket.detail || '-'}</div>
+                </div>
+            `;
+
+            if (ticket.imageUrl_1 || ticket.imageUrl_2 || ticket.imageUrl_3) {
+                detailsHtml += `
+                    <div class="border-b pb-4">
+                        <h4 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-images text-blue-500 mr-1"></i> รูปภาพประกอบ</h4>
+                        <div class="flex flex-wrap gap-3">
+                            ${ticket.imageUrl_1 ? `<a href="${ticket.imageUrl_1}" target="_blank" class="w-24 h-24 border rounded overflow-hidden hover:opacity-80 transition-opacity"><img src="${ticket.imageUrl_1}" class="w-full h-full object-cover"></a>` : ''}
+                            ${ticket.imageUrl_2 ? `<a href="${ticket.imageUrl_2}" target="_blank" class="w-24 h-24 border rounded overflow-hidden hover:opacity-80 transition-opacity"><img src="${ticket.imageUrl_2}" class="w-full h-full object-cover"></a>` : ''}
+                            ${ticket.imageUrl_3 ? `<a href="${ticket.imageUrl_3}" target="_blank" class="w-24 h-24 border rounded overflow-hidden hover:opacity-80 transition-opacity"><img src="${ticket.imageUrl_3}" class="w-full h-full object-cover"></a>` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            detailsHtml += `
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-2">ลายเซ็นผู้แจ้งงาน</h4>
+                    <div class="border rounded-lg bg-gray-50 p-4 inline-block">
+                        ${ticket.signatureUrl ? `<img src="${ticket.signatureUrl}" class="max-h-[60px] object-contain">` : '<span class="text-xs text-gray-400 italic">ไม่มีลายเซ็น</span>'}
+                        <div class="text-xs text-gray-500 mt-2 text-center border-t pt-1 font-semibold">${ticket.reqName || '-'}</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('approvePreviewContent').innerHTML = detailsHtml;
+
+            // Set up button actions
+            document.getElementById('modal-btn-approve').onclick = () => openAssignJobModal(ticketId);
+            document.getElementById('modal-btn-return').onclick = () => openReturnModal(ticketId);
+            document.getElementById('modal-btn-reject').onclick = () => openRejectModal(ticketId);
+
+            // Show modal
+            const modal = document.getElementById('approvePreviewModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('.transform').classList.remove('scale-95');
+                modal.querySelector('.transform').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeApprovePreviewModal() {
+            const modal = document.getElementById('approvePreviewModal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('.transform').classList.remove('scale-100');
+            modal.querySelector('.transform').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function openAssignJobModal(ticketId) {
+            activeApproveTicketId = ticketId;
+            const ticket = db.tickets.find(t => t.id === ticketId);
+            if (!ticket) return;
+
+            const category = ticket.category;
+            // Get users who can accept jobs
+            let eligibleUsers = db.users.filter(u => u.canAcceptJob === true);
+
+            // Filter users based on role matching the category
+            if (category === 'ช่างซักรีด') {
+                eligibleUsers = eligibleUsers.filter(u => u.role === 'ทีมช่าง' || u.role === 'Admin' || u.role === 'Manager');
+            } else if (category === 'ทีมผ้า') {
+                eligibleUsers = eligibleUsers.filter(u => u.role === 'ทีมผ้า' || u.role === 'Admin' || u.role === 'Manager');
+            } else if (category === 'ช่างโรงงาน') {
+                eligibleUsers = eligibleUsers.filter(u => u.role === 'ทีมโรงงาน' || u.role === 'Admin' || u.role === 'Manager');
+            }
+
+            const listContainer = document.getElementById('assignWorkersList');
+            listContainer.innerHTML = '';
+
+            if (eligibleUsers.length === 0) {
+                listContainer.innerHTML = `<div class="text-center text-sm text-red-500 py-4"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ไม่พบผู้มีสิทธิ์รับงานประเภทนี้ในระบบ</div>`;
+                document.getElementById('confirmAssignBtn').disabled = true;
+            } else {
+                document.getElementById('confirmAssignBtn').disabled = false;
+                eligibleUsers.forEach(user => {
+                    listContainer.innerHTML += `
+                        <label class="flex items-center gap-3 p-2.5 rounded-lg border hover:bg-gray-50 cursor-pointer transition-colors border-gray-200">
+                            <input type="checkbox" name="assignWorkerCheckbox" value="${user.id}" class="w-5 h-5 accent-green-600 rounded">
+                            <div class="text-sm">
+                                <span class="font-semibold text-gray-800">${user.name}</span>
+                                <span class="text-xs text-gray-500 block">ตำแหน่ง/สิทธิ์: ${user.role} | แผนก: ${user.dept || '-'}</span>
+                            </div>
+                        </label>
+                    `;
+                });
+            }
+
+            document.getElementById('confirmAssignBtn').onclick = submitAssignAndApprove;
+
+            // Show assign modal
+            const assignModal = document.getElementById('assignJobModal');
+            assignModal.classList.remove('hidden');
+            setTimeout(() => {
+                assignModal.classList.remove('opacity-0');
+                assignModal.querySelector('.transform').classList.remove('scale-95');
+                assignModal.querySelector('.transform').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeAssignJobModal() {
+            const assignModal = document.getElementById('assignJobModal');
+            assignModal.classList.add('opacity-0');
+            assignModal.querySelector('.transform').classList.remove('scale-100');
+            assignModal.querySelector('.transform').classList.add('scale-95');
+            setTimeout(() => {
+                assignModal.classList.add('hidden');
+            }, 300);
+        }
+
+        function submitAssignAndApprove() {
+            const checkboxes = document.querySelectorAll('input[name="assignWorkerCheckbox"]:checked');
+            if (checkboxes.length === 0) {
+                showModalError('แจ้งเตือน', 'กรุณาเลือกผู้มีสิทธิ์รับงานอย่างน้อย 1 คน เพื่อจ่ายงานครับ');
+                return;
+            }
+
+            const assignedUsers = Array.from(checkboxes).map(cb => cb.value);
+
+            closeAssignJobModal();
+            closeApprovePreviewModal();
+            
+            showModalLoading('กำลังบันทึก...', 'ระบบกำลังทำการอนุมัติและจ่ายงาน');
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify({ 
+                    action: 'updateTicketStatus', 
+                    ticketId: activeApproveTicketId, 
+                    status: 'อนุมัติแล้ว', 
+                    approverId: currentUser.id,
+                    assignedUsers: assignedUsers
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                closeModal();
+                if(data.status === 'success') {
+                    db.tickets = data.tickets;
+                    renderApproveList();
+                    updateDashboard();
+                    showModalSuccess('สำเร็จ', 'อนุมัติใบงานและจ่ายงานเรียบร้อยแล้ว');
+                    setTimeout(() => closeModal(), 1550);
+                } else {
+                    showModalError('ล้มเหลว', data.message);
+                }
+            }).catch(err => {
+                closeModal();
+                showModalError('ข้อผิดพลาด', err);
+            });
+        }
+
+        function openReturnModal(ticketId) {
+            activeApproveTicketId = ticketId;
+            document.getElementById('returnDetailsInput').value = '';
+
+            document.getElementById('confirmReturnBtn').onclick = submitReturn;
+
+            const modal = document.getElementById('returnModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('.transform').classList.remove('scale-95');
+                modal.querySelector('.transform').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeReturnModal() {
+            const modal = document.getElementById('returnModal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('.transform').classList.remove('scale-100');
+            modal.querySelector('.transform').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function submitReturn() {
+            const returnDetails = document.getElementById('returnDetailsInput').value.trim();
+            if (!returnDetails) {
+                showModalError('แจ้งเตือน', 'กรุณาระบุรายละเอียดการตีกลับเพื่อให้แก้ไขด้วยครับ');
+                return;
+            }
+
+            closeReturnModal();
+            closeApprovePreviewModal();
+
+            showModalLoading('กำลังบันทึก...', 'ระบบกำลังทำการตีกลับใบงาน');
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify({ 
+                    action: 'updateTicketStatus', 
+                    ticketId: activeApproveTicketId, 
+                    status: 'ตีกลับแก้ไข', 
+                    approverId: currentUser.id,
+                    returnDetails: returnDetails
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                closeModal();
+                if(data.status === 'success') {
+                    db.tickets = data.tickets;
+                    renderApproveList();
+                    updateDashboard();
+                    showModalSuccess('สำเร็จ', 'ตีกลับใบงานให้ผู้แจ้งแก้ไขเรียบร้อย');
+                    setTimeout(() => closeModal(), 1550);
+                } else {
+                    showModalError('ล้มเหลว', data.message);
+                }
+            }).catch(err => {
+                closeModal();
+                showModalError('ข้อผิดพลาด', err);
+            });
+        }
+
+        function openRejectModal(ticketId) {
+            activeApproveTicketId = ticketId;
+            document.getElementById('rejectReasonInput').value = '';
+
+            document.getElementById('confirmRejectBtn').onclick = submitReject;
+
+            const modal = document.getElementById('rejectModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('.transform').classList.remove('scale-95');
+                modal.querySelector('.transform').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeRejectModal() {
+            const modal = document.getElementById('rejectModal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('.transform').classList.remove('scale-100');
+            modal.querySelector('.transform').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function submitReject() {
+            const rejectReason = document.getElementById('rejectReasonInput').value.trim();
+            if (!rejectReason) {
+                showModalError('แจ้งเตือน', 'กรุณาระบุเหตุผลการไม่อนุมัติใบงานด้วยครับ');
+                return;
+            }
+
+            closeRejectModal();
+            closeApprovePreviewModal();
+
+            showModalLoading('กำลังบันทึก...', 'ระบบกำลังทำรายการปฏิเสธการอนุมัติ');
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify({ 
+                    action: 'updateTicketStatus', 
+                    ticketId: activeApproveTicketId, 
+                    status: 'ไม่อนุมัติ', 
+                    approverId: currentUser.id,
+                    rejectReason: rejectReason
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                closeModal();
+                if(data.status === 'success') {
+                    db.tickets = data.tickets;
+                    renderApproveList();
+                    updateDashboard();
+                    showModalSuccess('สำเร็จ', 'ปฏิเสธการอนุมัติใบงานเรียบร้อยแล้ว');
+                    setTimeout(() => closeModal(), 1550);
+                } else {
+                    showModalError('ล้มเหลว', data.message);
+                }
+            }).catch(err => {
+                closeModal();
+                showModalError('ข้อผิดพลาด', err);
+            });
+        }
+
+        function renderEditTicketList() {
+            const tbody = document.getElementById('editTicketTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            
+            const returned = db.tickets.filter(t => 
+                t.status === 'ตีกลับแก้ไข' && 
+                (t.creatorId === currentUser.id || t.reqDept === currentUser.dept)
+            );
+            
+            if (returned.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-gray-400 bg-white"><i class="fa-solid fa-circle-check text-4xl mb-3 text-gray-300"></i><p>ไม่มีรายการแจ้งงานที่ต้องแก้ไข</p></td></tr>';
+                return;
+            }
+            
+            returned.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            returned.forEach(ticket => {
+                tbody.innerHTML += `
+                <tr class="hover:bg-yellow-50/30 transition-colors">
+                    <td class="p-4 font-semibold text-blue-600 whitespace-nowrap">${ticket.id}</td>
+                    <td class="p-4 text-gray-500 whitespace-nowrap">${ticket.reqDate || '-'}</td>
+                    <td class="p-4">
+                        <div class="font-medium text-gray-800">${ticket.reqName || '-'}</div>
+                        <div class="text-xs text-gray-400">แผนก: ${ticket.reqDept || '-'} | สาขา: ${ticket.reqBranch || '-'}</div>
+                    </td>
+                    <td class="p-4 text-red-600 font-medium max-w-xs" title="${ticket.returnDetails || ''}">${ticket.returnDetails || '-'}</td>
+                    <td class="p-4 text-center whitespace-nowrap">
+                        <button onclick="openEditTicketForm('${ticket.id}')" class="px-3 py-1.5 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 font-medium text-xs flex items-center justify-center gap-1.5 mx-auto shadow-sm"><i class="fa-solid fa-pen-to-square"></i> แก้ไขใบงาน</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function openEditTicketForm(ticketId) {
+            const ticket = db.tickets.find(t => t.id === ticketId);
+            if (!ticket) return;
+
+            openTicketForm(ticket.category);
+
+            document.getElementById('tf-edit-id').value = ticket.id;
+            document.getElementById('tf-ticket-id-display').innerText = ticket.id + " (กำลังแก้ไข)";
+
+            document.getElementById('tf-detail').value = ticket.detail || '';
+
+            if (ticket.imageUrl_1) {
+                document.getElementById('preview-img-1').src = ticket.imageUrl_1;
+                document.getElementById('preview-container-1').classList.remove('hidden');
+            }
+            if (ticket.imageUrl_2) {
+                document.getElementById('preview-img-2').src = ticket.imageUrl_2;
+                document.getElementById('preview-container-2').classList.remove('hidden');
+            }
+            if (ticket.imageUrl_3) {
+                document.getElementById('preview-img-3').src = ticket.imageUrl_3;
+                document.getElementById('preview-container-3').classList.remove('hidden');
+            }
+
+            if (ticket.category === 'ช่างซักรีด') {
+                const lOpts = ['งานซ่อม/แก้ไขปัญหาระบบเครื่องป้อนน้ำยาอัตโนมัติ', 'บริการปรับโปรแกรมเครื่องซัก', 'คาริเบทเครื่องป้อนน้ำยาอัตโนมัติ', 'บริการอบรมซักรีดหน้างาน(เครื่องป้อน)', 'งานบริการเครื่องป้อนน้ำยา'];
+                const jobTypeSel = document.getElementById('tf-laundry-job-type');
+                if (lOpts.includes(ticket.jobType)) {
+                    jobTypeSel.value = ticket.jobType;
+                } else {
+                    jobTypeSel.value = 'อื่นๆ';
+                    const otherInput = document.getElementById('tf-laundry-job-other');
+                    otherInput.value = ticket.jobType || '';
+                    otherInput.classList.remove('hidden');
+                }
+            } else if (ticket.category === 'ทีมผ้า') {
+                const fOpts = ['บริการทั่วไป ,ติดตามงาน', 'ทดลองงาน /งานแก้ไขปัญหาหน้างาน', 'บริการขจัดคราบเปื้อนหน้างาน', 'บริการขจัดคราบเปื้อน โดยส่งตัวอย่างผ้ามาที่แผนก', 'งานวิเคราะห์ผ้า ทดสอบผ้าหน้างาน(วัดความขาว)', 'งานวิเคราะห์ผ้า ทดสอบผ้าหน้างาน(กล้องส่องเส้นใย)', 'วิเคราะห์คุณภาพน้ำ', 'บริการอบรมซักรีดหน้างาน', 'บริการจัดทำสูตรซัก(ก่อนเสนอขาย)'];
+                const jobTypeSel = document.getElementById('tf-fabric-job-type');
+                if (fOpts.includes(ticket.jobType)) {
+                    jobTypeSel.value = ticket.jobType;
+                } else {
+                    jobTypeSel.value = 'อื่นๆ';
+                    const otherInput = document.getElementById('tf-fabric-job-other');
+                    otherInput.value = ticket.jobType || '';
+                    otherInput.classList.remove('hidden');
+                }
+                if (ticket.jobType === 'บริการขจัดคราบเปื้อน โดยส่งตัวอย่างผ้ามาที่แผนก') {
+                    document.getElementById('tf-fabric-amount-container').classList.remove('hidden');
+                    document.getElementById('tf-fabric-amount').value = ticket.fabricAmount || '';
+                }
+            } else if (ticket.category === 'ช่างโรงงาน') {
+                const sOpts = ['ซ่อมบำรุง (Maintenance)', 'ติดตั้ง (Installation)', 'ตรวจเช็ค (Inspection)'];
+                const serviceTypeSel = document.getElementById('tf-factory-service-type');
+                if (sOpts.includes(ticket.factoryServiceType)) {
+                    serviceTypeSel.value = ticket.factoryServiceType;
+                } else {
+                    serviceTypeSel.value = 'อื่นๆ';
+                    const otherInput = document.getElementById('tf-factory-service-other');
+                    otherInput.value = ticket.factoryServiceType || '';
+                    otherInput.classList.remove('hidden');
+                }
+                document.getElementById('tf-factory-machine-group').value = ticket.factoryMachineGroup || '';
+                document.getElementById('tf-factory-customer').value = ticket.factoryCustomer || '';
+                document.getElementById('tf-factory-machine-name').value = ticket.factoryMachineName || '';
+                document.getElementById('tf-factory-machine-model').value = ticket.factoryMachineModel || '';
+                document.getElementById('tf-factory-serial-no').value = ticket.factorySerialNo || '';
+
+                const isShipping = ticket.shippingRequired === 'มีการจัดส่ง';
+                document.querySelector(`input[name="factoryShipping"][value="${ticket.shippingRequired || 'ไม่มีการจัดส่ง'}"]`).checked = true;
+                toggleFactoryShipping();
+                if (isShipping) {
+                    document.getElementById('tf-factory-ship-name').value = ticket.shipName || '';
+                    document.getElementById('tf-factory-ship-phone').value = ticket.shipPhone || '';
+                    document.getElementById('tf-factory-ship-address').value = ticket.shipAddress || '';
+                    document.getElementById('tf-factory-ship-date').value = ticket.shipDate || '';
+                    document.getElementById('tf-factory-ship-note').value = ticket.shipNote || '';
+                }
+            } else {
+                document.getElementById('tf-topic').value = ticket.topic || '';
+                document.getElementById('tf-issueType').value = ticket.issueType || '';
+                document.getElementById('tf-location').value = ticket.location || '';
+            }
+
+            if (ticket.category === 'ช่างซักรีด' || ticket.category === 'ทีมผ้า') {
+                document.getElementById('tf-cust-name').value = ticket.custName || '';
+                document.getElementById('tf-cust-address').value = ticket.custAddress || '';
+                document.getElementById('tf-contact-name').value = ticket.contactName || '';
+                document.getElementById('tf-contact-phone').value = ticket.contactPhone || '';
+                document.getElementById('tf-contact-position').value = ticket.contactPosition || '';
+                document.getElementById('tf-op-date').value = ticket.opDate || '';
+            }
+        }
+
+        function renderAcceptJobList() {
+            const tbody = document.getElementById('acceptJobTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            
+            let filtered = db.tickets.filter(t => 
+                t.status === 'อนุมัติแล้ว' && 
+                t.assignedUsers && 
+                t.assignedUsers.includes(currentUser.id) &&
+                !t.acceptedBy
+            );
+            
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-gray-400 bg-white"><i class="fa-solid fa-handshake text-4xl mb-3 text-gray-300"></i><p>ไม่มีงานรอให้คุณกดรับในขณะนี้</p></td></tr>';
+                return;
+            }
+            
+            filtered.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            filtered.forEach(ticket => {
+                tbody.innerHTML += `
+                <tr class="hover:bg-blue-50/50 transition-colors">
+                    <td class="p-4 font-semibold text-blue-600 whitespace-nowrap">${ticket.id}</td>
+                    <td class="p-4 text-gray-500 whitespace-nowrap">${ticket.reqDate || '-'}</td>
+                    <td class="p-4">
+                        <div class="font-medium text-gray-800">${ticket.reqName || '-'}</div>
+                        <div class="text-xs text-gray-400">แผนก: ${ticket.reqDept || '-'} | สาขา: ${ticket.reqBranch || '-'}</div>
+                    </td>
+                    <td class="p-4">
+                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700">${ticket.category}</span>
+                    </td>
+                    <td class="p-4 max-w-xs truncate" title="${ticket.detail || ''}">${ticket.detail || '-'}</td>
+                    <td class="p-4 text-center whitespace-nowrap">
+                        <button onclick="acceptJob('${ticket.id}')" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold text-xs flex items-center justify-center gap-1.5 mx-auto shadow-sm transition-all"><i class="fa-solid fa-check"></i> กดรับงาน</button>
+                    </td>
+                </tr>`;
+            });
+        }
+        
+        function acceptJob(ticketId) {
+            showConfirm('รับงานซ่อม', `คุณต้องการกดยืนยันรับใบงานเลขที่ <span class="font-bold text-blue-600">${ticketId}</span> ไปดำเนินงานซ่อมใช่หรือไม่?`, () => {
+                showModalLoading('กำลังดำเนินการ...', 'ระบบกำลังทำการรับงานซ่อมของคุณ');
+                fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'acceptTicketJob', ticketId: ticketId, userId: currentUser.id })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    closeModal();
+                    if(data.status === 'success') {
+                        db.tickets = data.tickets;
+                        renderAcceptJobList();
+                        updateDashboard();
+                        showModalSuccess('สำเร็จ', 'คุณรับงานสำเร็จเรียบร้อยแล้ว ขอให้ทำภารกิจสำเร็จครับ!');
+                        setTimeout(() => closeModal(), 2000);
+                    } else {
+                        showModalError('ล้มเหลว', data.message);
+                    }
+                }).catch(err => {
+                    closeModal();
+                    showModalError('ข้อผิดพลาด', err);
+                });
+            });
         }
     </script>
 </body>
