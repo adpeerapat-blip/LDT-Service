@@ -19,6 +19,9 @@
         .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .pen-blue { color: #002b80 !important; font-weight: 700 !important; }
+        .dotted-line { border-bottom: 1px dotted #000000; display: inline-block; flex-grow: 1; margin-left: 6px; min-height: 20px; }
+        .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100mm; height: 100mm; opacity: 0.05; pointer-events: none; z-index: 0; background-image: url('https://lh3.googleusercontent.com/d/1kH8HErbms_U0xnoiJ7jlW7r79FK3hXeB'); background-position: center; background-repeat: no-repeat; background-size: contain; }
         
         .fade-in-out {
             animation: fadeInOut 1.5s ease-in-out forwards;
@@ -103,7 +106,7 @@
                 <button type="submit" class="w-full bg-green-600 text-white py-2 mt-6 rounded-lg hover:bg-green-700 font-medium shadow transition-colors">สมัครสมาชิก</button>
             </form>
             <div class="mt-4 text-center text-sm">
-                <a href="#" onclick="showLogin()" class="text-gray-500 hover:underline">กลับไปหน้าเข้าสู่ระบบ</a>
+                <a href="#" onclick="showLogin()" class="text-black hover:underline">กลับไปหน้าเข้าสู่ระบบ</a>
             </div>
         </div>
     </div>
@@ -121,7 +124,7 @@
                 <img src="https://lh3.googleusercontent.com/d/1kH8HErbms_U0xnoiJ7jlW7r79FK3hXeB" alt="LDT Logo" class="h-10 w-10 object-contain">
                 <h1 class="text-xl font-bold uppercase tracking-wider text-gray-800">LDT Service</h1>
             </div>
-            <button onclick="toggleSidebar()" class="md:hidden absolute right-4 text-gray-500 hover:text-gray-700">
+            <button onclick="toggleSidebar()" class="md:hidden absolute right-4 text-black hover:text-black">
                 <i class="fa-solid fa-times text-xl"></i>
             </button>
         </div>
@@ -129,9 +132,9 @@
             <ul class="space-y-1">
                 <li><a href="#" onclick="switchView('dashboard', this)" class="menu-item menu-active flex items-center px-6 py-3"><i class="fa-solid fa-chart-pie w-6 mr-3"></i><span>Dashboard</span></a></li>
                 <li><a href="#" onclick="switchView('new-request', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-plus-circle w-6 mr-3"></i><span>แจ้งงานใหม่</span></a></li>
-                <li id="menu-approve" class="hidden"><a href="#" onclick="switchView('approve', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-check-double w-6 mr-3"></i><span>อนุมัติงาน</span></a></li>
-                <li><a href="#" onclick="switchView('accept-job', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-hand-holding-hand w-6 mr-3"></i><span>รับงาน</span></a></li>
-                <li id="menu-edit-ticket" class="hidden"><a href="#" onclick="switchView('edit-ticket-list', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-pen-to-square w-6 mr-3"></i><span>แก้ไขใบงาน</span></a></li>
+                <li id="menu-approve" class="hidden"><a href="#" onclick="switchView('approve', this)" class="menu-item flex items-center justify-between px-6 py-3"><div class="flex items-center"><i class="fa-solid fa-check-double w-6 mr-3"></i><span>อนุมัติงาน</span></div><span id="badge-approve" class="hidden bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span></a></li>
+                <li><a href="#" onclick="switchView('accept-job', this)" class="menu-item flex items-center justify-between px-6 py-3"><div class="flex items-center"><i class="fa-solid fa-hand-holding-hand w-6 mr-3"></i><span>รับงาน</span></div><span id="badge-accept-job" class="hidden bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span></a></li>
+                <li id="menu-edit-ticket" class="hidden"><a href="#" onclick="switchView('edit-ticket-list', this)" class="menu-item flex items-center justify-between px-6 py-3"><div class="flex items-center"><i class="fa-solid fa-pen-to-square w-6 mr-3"></i><span>แก้ไขใบงาน</span></div><span id="badge-edit-ticket" class="hidden bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span></a></li>
                 <li><a href="#" onclick="switchView('download', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-file-arrow-down w-6 mr-3"></i><span>ดาวโหลดเอกสาร</span></a></li>
                 <li><a href="#" onclick="switchView('history', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-clock-rotate-left w-6 mr-3"></i><span>ประวัติการแจ้งงาน</span></a></li>
                 <li><a href="#" onclick="switchView('settings', this)" class="menu-item flex items-center px-6 py-3"><i class="fa-solid fa-gear w-6 mr-3"></i><span>ตั้งค่า</span></a></li>
@@ -145,7 +148,7 @@
                 </div>
                 <div class="ml-3 flex-1">
                     <p id="sidebar-user-name" class="text-sm font-medium text-gray-800">กำลังโหลด...</p>
-                    <p id="sidebar-user-role" class="text-xs text-gray-500">online</p>
+                    <p id="sidebar-user-role" class="text-xs text-black">online</p>
                 </div>
                 <button onclick="logout()" class="text-red-500 hover:text-red-700 p-2 ml-auto" title="ออกจากระบบ">
                     <i class="fa-solid fa-right-from-bracket"></i>
@@ -156,19 +159,22 @@
 
     <!-- Main Content -->
     <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
-        <!-- Global Loading Spinner Overlay (Non-blocking for Sidebar) -->
-        <div id="global-loader" class="absolute inset-0 bg-slate-900/20 backdrop-blur-[1px] z-[50] flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
-            <div class="bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-100">
-                <svg class="animate-spin h-6 w-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <!-- Global Loading Spinner Overlay (Scoped to Content Area, Non-blocking for Sidebar) -->
+        <div id="global-loader" class="absolute inset-0 bg-slate-900/10 backdrop-blur-[1px] z-40 flex items-center justify-center hidden opacity-0 transition-opacity duration-300 pointer-events-none">
+            <div class="bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3.5 border border-slate-100 pointer-events-auto">
+                <svg class="animate-spin h-7 w-7 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                <span class="text-sm font-semibold text-slate-700">กำลังดาวน์โหลดข้อมูลล่าสุด...</span>
+                <div class="flex flex-col">
+                    <span class="text-sm font-bold text-slate-800">กำลังดาวน์โหลดข้อมูล...</span>
+                    <span class="text-xs text-gray-500">กรุณารอสักครู่ ระบบกำลังดึงข้อมูลล่าสุด</span>
+                </div>
             </div>
         </div>
         <header class="bg-white shadow-sm h-16 flex items-center px-4 md:px-8 justify-between z-10 relative">
             <div class="flex items-center">
-                <button onclick="toggleSidebar()" class="md:hidden text-gray-500 mr-4"><i class="fa-solid fa-bars text-2xl"></i></button>
+                <button onclick="toggleSidebar()" class="md:hidden text-black mr-4"><i class="fa-solid fa-bars text-2xl"></i></button>
                 <div class="md:hidden flex items-center space-x-2">
                     <img src="https://lh3.googleusercontent.com/d/1kH8HErbms_U0xnoiJ7jlW7r79FK3hXeB" class="h-8 w-8 object-contain">
                     <h1 class="text-lg font-bold text-gray-800">LDT Service</h1>
@@ -181,18 +187,30 @@
             <!-- Dashboard -->
             <div id="view-dashboard" class="view-section">
                 <h2 class="text-xl md:text-2xl font-bold mb-6">Dashboard</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-blue-500 flex justify-between">
-                        <div><p class="text-sm text-gray-500">งานแจ้งใหม่</p><p id="dash-new" class="text-3xl font-bold mt-2">0</p></div>
-                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600"><i class="fa-solid fa-clipboard-list text-xl"></i></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-blue-500 flex justify-between items-center">
+                        <div><p class="text-xs font-semibold text-gray-500">งานแจ้งใหม่/รอดำเนินการ</p><p id="dash-new" class="text-2xl font-bold mt-1 text-gray-800">0</p></div>
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 shrink-0"><i class="fa-solid fa-clipboard-list text-lg"></i></div>
                     </div>
-                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-yellow-500 flex justify-between">
-                        <div><p class="text-sm text-gray-500">รอดำเนินการ</p><p id="dash-pending" class="text-3xl font-bold mt-2">0</p></div>
-                        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600"><i class="fa-solid fa-spinner text-xl"></i></div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-orange-500 flex justify-between items-center">
+                        <div><p class="text-xs font-semibold text-gray-500">รอแก้ไข (ตีกลับ)</p><p id="dash-returned-count" class="text-2xl font-bold mt-1 text-gray-800">0</p></div>
+                        <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 shrink-0"><i class="fa-solid fa-arrow-rotate-left text-lg"></i></div>
                     </div>
-                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-green-500 flex justify-between">
-                        <div><p class="text-sm text-gray-500">เสร็จสิ้น</p><p id="dash-completed" class="text-3xl font-bold mt-2">0</p></div>
-                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600"><i class="fa-solid fa-check text-xl"></i></div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-yellow-500 flex justify-between items-center">
+                        <div><p class="text-xs font-semibold text-gray-500">อนุมัติแล้ว/กำลังทำ</p><p id="dash-pending" class="text-2xl font-bold mt-1 text-gray-800">0</p></div>
+                        <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600 shrink-0"><i class="fa-solid fa-spinner text-lg"></i></div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-red-500 flex justify-between items-center">
+                        <div><p class="text-xs font-semibold text-gray-500">ไม่อนุมัติ</p><p id="dash-rejected-count" class="text-2xl font-bold mt-1 text-gray-800">0</p></div>
+                        <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600 shrink-0"><i class="fa-solid fa-circle-xmark text-lg"></i></div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-5 border-l-4 border-green-500 flex justify-between items-center">
+                        <div><p class="text-xs font-semibold text-gray-500">เสร็จสิ้น</p><p id="dash-completed" class="text-2xl font-bold mt-1 text-gray-800">0</p></div>
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 shrink-0"><i class="fa-solid fa-check-double text-lg"></i></div>
                     </div>
                 </div>
             </div>
@@ -229,11 +247,11 @@
                         <!-- เลขที่เอกสาร (แสดงสถานะสร้างอัตโนมัติ) -->
                         <div class="mb-6 flex justify-between items-center bg-gray-50 p-4 rounded-xl border border-gray-200">
                             <div>
-                                <span class="text-sm text-gray-500 block mb-1">เลขที่เอกสาร (Ticket ID)</span>
+                                <span class="text-sm text-black block mb-1">เลขที่เอกสาร (Ticket ID)</span>
                                 <span id="tf-ticket-id-display" class="font-bold text-gray-800 text-lg tracking-wider">สร้างอัตโนมัติเมื่อส่งเรื่อง</span>
                             </div>
                             <div class="text-right">
-                                <span class="text-sm text-gray-500 block mb-1">สถานะ</span>
+                                <span class="text-sm text-black block mb-1">สถานะ</span>
                                 <span class="text-blue-600 font-semibold bg-blue-100 px-3 py-1 rounded-full text-xs">สร้างใหม่</span>
                             </div>
                         </div>
@@ -445,10 +463,10 @@
                             
                             <!-- 5. อัปโหลดภาพ 3 ภาพ พร้อมแสดงพรีวิว -->
                             <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
-                                <label class="block text-sm font-bold text-gray-700 mb-3"><i class="fa-solid fa-images mr-2"></i>แนบรูปภาพงาน <span id="img-req-text" class="text-xs font-normal text-gray-500">(สูงสุด 3 ภาพ)</span></label>
+                                <label class="block text-sm font-bold text-black mb-3"><i class="fa-solid fa-images mr-2"></i>แนบรูปภาพงาน <span id="img-req-text" class="text-xs font-normal text-black">(สูงสุด 3 ภาพ)</span></label>
                                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                     <div>
-                                        <label class="block text-xs font-medium text-gray-500 mb-1">ภาพที่ 1</label>
+                                        <label class="block text-xs font-medium text-black mb-1">ภาพที่ 1</label>
                                         <div id="preview-container-1" class="mb-2 relative hidden">
                                             <img id="preview-img-1" src="" class="w-full h-32 object-cover rounded-lg border border-gray-200 shadow-sm bg-white">
                                             <button type="button" onclick="clearPreview(1)" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600 shadow-md transition-transform hover:scale-110" title="ลบรูปภาพ"><i class="fa-solid fa-times text-xs"></i></button>
@@ -456,7 +474,7 @@
                                         <input type="file" id="tf-image-1" accept="image/*" onchange="previewTicketImage(this, 1)" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-sm focus:outline-none file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-medium text-gray-500 mb-1">ภาพที่ 2</label>
+                                        <label class="block text-xs font-medium text-black mb-1">ภาพที่ 2</label>
                                         <div id="preview-container-2" class="mb-2 relative hidden">
                                             <img id="preview-img-2" src="" class="w-full h-32 object-cover rounded-lg border border-gray-200 shadow-sm bg-white">
                                             <button type="button" onclick="clearPreview(2)" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600 shadow-md transition-transform hover:scale-110" title="ลบรูปภาพ"><i class="fa-solid fa-times text-xs"></i></button>
@@ -464,7 +482,7 @@
                                         <input type="file" id="tf-image-2" accept="image/*" onchange="previewTicketImage(this, 2)" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-sm focus:outline-none file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-medium text-gray-500 mb-1">ภาพที่ 3</label>
+                                        <label class="block text-xs font-medium text-black mb-1">ภาพที่ 3</label>
                                         <div id="preview-container-3" class="mb-2 relative hidden">
                                             <img id="preview-img-3" src="" class="w-full h-32 object-cover rounded-lg border border-gray-200 shadow-sm bg-white">
                                             <button type="button" onclick="clearPreview(3)" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600 shadow-md transition-transform hover:scale-110" title="ลบรูปภาพ"><i class="fa-solid fa-times text-xs"></i></button>
@@ -477,7 +495,7 @@
 
                         <!-- ลายเซ็น -->
                         <div class="mb-8 border border-gray-200 rounded-xl p-5 bg-gray-50">
-                            <label class="block text-sm font-medium mb-3">ลายเซ็นผู้แจ้ง <span class="text-xs font-normal text-gray-500">(ดึงจากข้อมูลส่วนตัวอัตโนมัติ หรือ ล้างเพื่อวาดใหม่)</span> <span class="text-red-500">*</span></label>
+                            <label class="block text-sm font-medium mb-3">ลายเซ็นผู้แจ้ง <span class="text-xs font-normal text-black">(ดึงจากข้อมูลส่วนตัวอัตโนมัติ หรือ ล้างเพื่อวาดใหม่)</span> <span class="text-red-500">*</span></label>
                             <div class="bg-white border-2 border-dashed border-gray-300 rounded-lg overflow-hidden relative flex justify-center items-center h-32" style="background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 10px 10px;">
                                 <img id="tf-sig-preview" class="absolute inset-0 w-full h-full object-contain z-10 hidden bg-white">
                                 <canvas id="tf-sig-canvas" class="w-full h-full cursor-crosshair touch-none bg-transparent relative z-20"></canvas>
@@ -487,32 +505,42 @@
                             </div>
                         </div>
 
-                        <div class="text-right border-t border-gray-100 pt-6">
+                        <div class="text-right border-t border-black pt-6">
                             <button type="submit" class="px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 shadow-lg shadow-blue-500/30 transition-all transform hover:-translate-y-0.5"><i class="fa-solid fa-paper-plane mr-2"></i> ส่งเรื่องแจ้งงาน</button>
                         </div>
                     </form>
                 </div>
             </div>
 
-            <!-- ประวัติการแจ้งงาน -->
+            <!-- ประวัติการแจ้งงาน (จัดกลุ่มตามลูกค้า) -->
             <div id="view-history" class="view-section hidden">
-                <h2 class="text-xl md:text-2xl font-bold mb-6">ประวัติการแจ้งงาน</h2>
-                <div class="bg-white rounded-xl shadow-sm overflow-x-auto custom-scrollbar border">
-                    <table class="w-full text-left min-w-[900px]">
-                        <thead class="bg-gray-50 border-b">
-                            <tr>
-                                <th class="p-4 font-semibold text-sm">วันที่/เวลา</th>
-                                <th class="p-4 font-semibold text-sm">Ticket ID</th>
-                                <th class="p-4 font-semibold text-sm">หมวดหมู่</th>
-                                <th class="p-4 font-semibold text-sm">หัวข้อ/บริการ</th>
-                                <th class="p-4 font-semibold text-sm">สถานที่/ลูกค้า</th>
-                                <th class="p-4 font-semibold text-sm">สถานะ</th>
-                                <th class="p-4 font-semibold text-sm text-center">จัดการ</th>
-                            </tr>
-                        </thead>
-                        <tbody id="historyTableBody" class="divide-y divide-gray-100 text-sm"></tbody>
-                    </table>
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-800">ประวัติการแจ้งงานตามลูกค้า</h2>
+                        <p class="text-xs text-gray-500 mt-1">สรุปจำนวนการแจ้งงานของลูกค้าแต่ละราย พร้อมประวัติและรายละเอียดงานย้อนหลังทั้งหมด</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                        <!-- Date Range Filters -->
+                        <div class="flex items-center gap-1.5 bg-white border border-gray-300 rounded-xl px-3 py-1.5 shadow-sm text-xs">
+                            <span class="text-gray-500 font-medium whitespace-nowrap"><i class="fa-regular fa-calendar mr-1"></i>เริ่ม:</span>
+                            <input type="date" id="historyStartDate" onchange="renderHistory()" oninput="renderHistory()" class="outline-none bg-transparent text-gray-700 font-medium">
+                            <span class="text-gray-400 mx-0.5">-</span>
+                            <span class="text-gray-500 font-medium whitespace-nowrap">ถึง:</span>
+                            <input type="date" id="historyEndDate" onchange="renderHistory()" oninput="renderHistory()" class="outline-none bg-transparent text-gray-700 font-medium">
+                        </div>
+
+                        <!-- Search Input -->
+                        <input type="text" id="historySearchInput" oninput="renderHistory()" onkeyup="renderHistory()" placeholder="ค้นหา Ticket ID, สถานที่/ลูกค้า, ผู้แจ้ง..." class="px-3.5 py-2 border border-gray-300 rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-white flex-1 md:w-64 shadow-sm">
+
+                        <!-- Export Excel Button -->
+                        <button onclick="exportHistoryToExcel()" class="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition-colors shrink-0" title="ส่งออกข้อมูลเป็นไฟล์ Excel">
+                            <i class="fa-solid fa-file-excel text-sm"></i>
+                            <span>ส่งออก Excel</span>
+                        </button>
+                    </div>
                 </div>
+
+                <div id="historyContainer" class="space-y-4"></div>
             </div>
 
             <div id="view-settings" class="view-section hidden">
@@ -533,6 +561,122 @@
                     <div id="card-dropdowns" onclick="switchView('dropdowns')" class="rich-card bg-white p-5 rounded-2xl shadow-sm border cursor-pointer text-center group">
                         <div class="w-16 h-16 rounded-full bg-orange-50 flex items-center justify-center mx-auto mb-3"><i class="fa-solid fa-list-check text-2xl text-orange-600"></i></div>
                         <h3 class="font-bold">ตั้งค่าดรอปดาวน์</h3>
+                    </div>
+                    <div onclick="switchView('templates')" class="rich-card bg-white p-5 rounded-2xl shadow-sm border cursor-pointer text-center group">
+                        <div class="w-16 h-16 rounded-full bg-teal-50 flex items-center justify-center mx-auto mb-3"><i class="fa-solid fa-file-lines text-2xl text-teal-600"></i></div>
+                        <h3 class="font-bold">เทมเพลตใบงาน</h3>
+                        <p class="text-xs text-black mt-1">ดูตัวอย่างและทดสอบรูปแบบ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TEMPLATE PREVIEW VIEW ===== -->
+            <div id="view-templates" class="view-section hidden">
+                <button onclick="switchView('settings')" class="text-teal-600 mb-5 flex items-center font-medium hover:text-teal-800 transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> กลับหน้าตั้งค่าระบบ
+                </button>
+                <h2 class="text-xl md:text-2xl font-bold mb-1">เทมเพลตใบงาน</h2>
+                <p class="text-sm text-black mb-6">กดปุ่ม "ดูตัวอย่าง" เพื่อเปิดหน้าต่างตัวอย่างเอกสาร A4 พร้อมข้อมูลจำลองของแต่ละประเภทงาน</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card: ช่างซักรีด -->
+                    <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
+                        <div class="h-2 bg-sky-600"></div>
+                        <div class="p-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 rounded-xl bg-sky-50 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-soap text-2xl text-sky-600"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-bold text-gray-800 text-base">แจ้งงานช่างซักรีด</h3>
+                                    <p class="text-xs text-black mt-0.5 leading-relaxed">แสดงข้อมูลลูกค้า/สถานที่, ผู้ติดต่อหน้างาน, วันที่ดำเนินการ และประเภทงาน</p>
+                                    <div class="flex flex-wrap gap-1.5 mt-2">
+                                        <span class="text-[10px] bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full font-medium">ชื่อลูกค้า/สถานที่</span>
+                                        <span class="text-[10px] bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full font-medium">ผู้ติดต่อหน้างาน</span>
+                                        <span class="text-[10px] bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full font-medium">วันที่ดำเนินการ</span>
+                                        <span class="text-[10px] bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full font-medium">ประเภทงาน</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-50 flex gap-2">
+                                <button onclick="previewTemplate('ช่างซักรีด')" class="flex-1 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-eye"></i> ดูตัวอย่าง
+                                </button>
+                                <button onclick="previewTemplate('ช่างซักรีด', true)" class="flex-1 py-2 bg-gray-100 hover:bg-gray-200 text-black rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-stamp text-red-400"></i> ตัวอย่างไม่อนุมัติ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card: ทีมผ้า -->
+                    <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
+                        <div class="h-2 bg-violet-600"></div>
+                        <div class="p-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 rounded-xl bg-violet-50 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-shirt text-2xl text-violet-600"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-bold text-gray-800 text-base">แจ้งงานทีมผ้า</h3>
+                                    <p class="text-xs text-black mt-0.5 leading-relaxed">แสดงข้อมูลลูกค้า/สถานที่, ผู้ติดต่อหน้างาน, จำนวนผ้าส่งตัวอย่าง และวันที่ดำเนินการ</p>
+                                    <div class="flex flex-wrap gap-1.5 mt-2">
+                                        <span class="text-[10px] bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full font-medium">ชื่อลูกค้า/สถานที่</span>
+                                        <span class="text-[10px] bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full font-medium">ผู้ติดต่อหน้างาน</span>
+                                        <span class="text-[10px] bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full font-medium">จำนวนผ้าส่งตัวอย่าง</span>
+                                        <span class="text-[10px] bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full font-medium">วันที่ดำเนินการ</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-50 flex gap-2">
+                                <button onclick="previewTemplate('ทีมผ้า')" class="flex-1 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-eye"></i> ดูตัวอย่าง
+                                </button>
+                                <button onclick="previewTemplate('ทีมผ้า', true)" class="flex-1 py-2 bg-gray-100 hover:bg-gray-200 text-black rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-stamp text-red-400"></i> ตัวอย่างไม่อนุมัติ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card: ช่างโรงงาน -->
+                    <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
+                        <div class="h-2 bg-amber-600"></div>
+                        <div class="p-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 rounded-xl bg-amber-50 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-gears text-2xl text-amber-600"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-bold text-gray-800 text-base">แจ้งงานช่างโรงงาน</h3>
+                                    <p class="text-xs text-black mt-0.5 leading-relaxed">แสดงข้อมูลเครื่องจักร, Serial No, ลูกค้าผู้สั่งประกอบ และรายละเอียดการจัดส่ง</p>
+                                    <div class="flex flex-wrap gap-1.5 mt-2">
+                                        <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-medium">กลุ่ม/ชื่อเครื่องจักร</span>
+                                        <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-medium">Serial No</span>
+                                        <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-medium">ลูกค้าผู้สั่ง</span>
+                                        <span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-medium">การจัดส่ง</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-gray-50 flex gap-2">
+                                <button onclick="previewTemplate('ช่างโรงงาน')" class="flex-1 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-eye"></i> ดูตัวอย่าง
+                                </button>
+                                <button onclick="previewTemplate('ช่างโรงงาน', true)" class="flex-1 py-2 bg-gray-100 hover:bg-gray-200 text-black rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-stamp text-red-400"></i> ตัวอย่างไม่อนุมัติ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 p-4 bg-teal-50 rounded-xl border border-teal-100">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-teal-500 mt-0.5 flex-shrink-0"></i>
+                        <div class="text-sm text-teal-800">
+                            <p class="font-semibold mb-1">หมายเหตุเกี่ยวกับเทมเพลต</p>
+                            <ul class="list-disc list-inside text-xs space-y-0.5 text-teal-700">
+                                <li>ข้อมูลในตัวอย่างเป็นข้อมูลจำลอง (Demo) เพื่อแสดงโครงสร้างเท่านั้น</li>
+                                <li>ปุ่ม "ตัวอย่างไม่อนุมัติ" จะแสดง watermark "ไม่อนุมัติใบงาน" บนเอกสาร</li>
+                                <li>หากต้องการแก้ไขเทมเพลต กรุณาติดต่อผู้ดูแลระบบเพื่อแก้ไขไฟล์โปรแกรม</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -629,9 +773,9 @@
                 </button>
                 
                 <div class="bg-white rounded-2xl shadow-sm border max-w-4xl mx-auto">
-                    <div class="p-6 border-b border-gray-100">
+                    <div class="p-6 border-b border-black">
                         <h2 class="text-2xl font-bold text-gray-800">ข้อมูลส่วนตัว</h2>
-                        <p class="text-sm text-gray-500 mt-1">อัปเดตข้อมูลส่วนตัวและรหัสผ่านของคุณ</p>
+                        <p class="text-sm text-black mt-1">อัปเดตข้อมูลส่วนตัวและรหัสผ่านของคุณ</p>
                     </div>
 
                     <div class="p-6">
@@ -646,43 +790,43 @@
                             </div>
                             <div>
                                 <h3 id="pi-header-name" class="text-xl font-bold text-gray-800">กำลังโหลด...</h3>
-                                <p id="pi-header-role" class="text-sm text-gray-500 mt-1">กำลังโหลด...</p>
+                                <p id="pi-header-role" class="text-sm text-black mt-1">กำลังโหลด...</p>
                             </div>
                         </div>
 
                         <form onsubmit="savePersonalInfo(event)">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-2">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
+                                    <label class="block text-sm font-semibold text-black mb-2">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
                                     <input type="text" id="pi-name" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-2">อีเมล (Email) <span class="text-red-500">*</span></label>
+                                    <label class="block text-sm font-semibold text-black mb-2">อีเมล (Email) <span class="text-red-500">*</span></label>
                                     <input type="email" id="pi-email" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-2">เบอร์โทรศัพท์</label>
+                                    <label class="block text-sm font-semibold text-black mb-2">เบอร์โทรศัพท์</label>
                                     <input type="text" id="pi-phone" placeholder="-" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-2">แผนก/หน่วยงาน</label>
+                                    <label class="block text-sm font-semibold text-black mb-2">แผนก/หน่วยงาน</label>
                                     <select id="pi-dept" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-white outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow">
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-gray-700 mb-2">ศูนย์สาขา</label>
+                                    <label class="block text-sm font-semibold text-black mb-2">ศูนย์สาขา</label>
                                     <input type="text" id="pi-branch" placeholder="เช่น สำนักงานใหญ่, สาขารังสิต" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow">
                                 </div>
                             </div>
 
                             <div class="mb-10">
-                                <label class="block text-sm font-semibold text-gray-700 mb-2">ลายเซ็นของคุณ <span class="text-xs font-normal text-gray-500">(วาดใหม่ หรือ อัปโหลดรูปอัปไป)</span></label>
+                                <label class="block text-sm font-semibold text-black mb-2">ลายเซ็นของคุณ <span class="text-xs font-normal text-black">(วาดใหม่ หรือ อัปโหลดรูปอัปไป)</span></label>
                                 <div class="border border-gray-200 rounded-xl p-6 bg-gray-50 flex flex-col md:flex-row items-center gap-6">
                                     <div class="flex-1 w-full flex justify-center items-center">
                                         <div class="relative w-full max-w-[320px] h-[140px] bg-white border-2 border-dashed border-gray-300 rounded-lg overflow-hidden" 
                                              style="background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 10px 10px;">
                                             <div id="pi-sig-placeholder" class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                                <span class="text-gray-400 text-sm font-medium">ยังไม่มีลายเซ็น</span>
+                                                <span class="text-black text-sm font-medium">ยังไม่มีลายเซ็น</span>
                                             </div>
                                             <img id="pi-sig-preview" class="absolute inset-0 w-full h-full object-contain z-10 hidden bg-white">
                                             <canvas id="pi-sig-canvas" class="absolute inset-0 w-full h-full cursor-crosshair touch-none z-20"></canvas>
@@ -703,25 +847,25 @@
                                 </div>
                             </div>
 
-                            <hr class="border-gray-100 mb-8">
+                            <hr class="border-black mb-8">
 
                             <div class="mb-8">
-                                <h3 class="text-lg font-bold text-gray-800 mb-6">เปลี่ยนรหัสผ่าน <span class="text-sm font-normal text-gray-500">(ถ้าต้องการ)</span></h3>
+                                <h3 class="text-lg font-bold text-gray-800 mb-6">เปลี่ยนรหัสผ่าน <span class="text-sm font-normal text-black">(ถ้าต้องการ)</span></h3>
                                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                                     <div>
-                                        <label class="block text-sm font-semibold text-gray-700 mb-2">รหัสผ่านใหม่</label>
+                                        <label class="block text-sm font-semibold text-black mb-2">รหัสผ่านใหม่</label>
                                         <input type="password" id="pi-password" placeholder="เว้นว่างไว้หากไม่ต้องการเปลี่ยน" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-semibold text-gray-700 mb-2">ยืนยันรหัสผ่านใหม่</label>
+                                        <label class="block text-sm font-semibold text-black mb-2">ยืนยันรหัสผ่านใหม่</label>
                                         <input type="password" id="pi-password-confirm" placeholder="พิมพ์รหัสผ่านอีกครั้ง" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-shadow">
                                     </div>
                                 </div>
                                 <p id="pi-pwd-error" class="text-red-500 text-sm mt-2 hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> รหัสผ่านไม่ตรงกัน</p>
                             </div>
 
-                            <div class="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-100">
-                                <button type="button" onclick="switchView('settings')" class="px-6 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors">ยกเลิก</button>
+                            <div class="flex justify-end gap-3 mt-8 pt-6 border-t border-black">
+                                <button type="button" onclick="switchView('settings')" class="px-6 py-2.5 border border-gray-300 text-black rounded-lg hover:bg-gray-50 font-medium transition-colors">ยกเลิก</button>
                                 <button type="submit" class="px-8 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium shadow-sm transition-colors shadow-blue-500/30">บันทึกข้อมูล</button>
                             </div>
                         </form>
@@ -749,7 +893,7 @@
                     <div class="overflow-x-auto custom-scrollbar">
                         <table class="w-full text-left border-collapse min-w-[900px]">
                             <thead>
-                                <tr class="bg-gray-50 border-b border-gray-100">
+                                <tr class="bg-gray-50 border-b border-black">
                                     <th class="p-4 font-semibold text-sm text-gray-600">เลขที่เอกสาร</th>
                                     <th class="p-4 font-semibold text-sm text-gray-600">วันที่แจ้ง</th>
                                     <th class="p-4 font-semibold text-sm text-gray-600">ผู้แจ้ง / แผนก / สาขา</th>
@@ -772,7 +916,7 @@
                     <div class="overflow-x-auto custom-scrollbar">
                         <table class="w-full text-left border-collapse min-w-[900px]">
                             <thead>
-                                <tr class="bg-gray-50 border-b border-gray-100">
+                                <tr class="bg-gray-50 border-b border-black">
                                     <th class="p-4 font-semibold text-sm text-gray-600">เลขที่เอกสาร</th>
                                     <th class="p-4 font-semibold text-sm text-gray-600">วันที่แจ้ง</th>
                                     <th class="p-4 font-semibold text-sm text-gray-600">ผู้แจ้ง / แผนก / สาขา</th>
@@ -796,7 +940,7 @@
                     <div class="overflow-x-auto custom-scrollbar">
                         <table class="w-full text-left border-collapse min-w-[900px]">
                             <thead>
-                                <tr class="bg-gray-50 border-b border-gray-100">
+                                <tr class="bg-gray-50 border-b border-black">
                                     <th class="p-4 font-semibold text-sm text-gray-600">เลขที่เอกสาร</th>
                                     <th class="p-4 font-semibold text-sm text-gray-600">วันที่แจ้ง</th>
                                     <th class="p-4 font-semibold text-sm text-gray-600">ผู้แจ้ง / แผนก / สาขา</th>
@@ -811,7 +955,52 @@
                     </div>
                 </div>
             </div>
-            <div id="view-download" class="view-section hidden"><div class="bg-white p-8 rounded-xl border text-center text-gray-400 mt-4"><i class="fa-solid fa-file-pdf text-5xl mb-4 text-gray-300"></i><p>ระบบเอกสาร (เร็วๆ นี้)</p></div></div>
+            <!-- Document Download Center (เหมือนประวัติการแจ้งงาน) -->
+            <div id="view-download" class="view-section hidden">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-800">ดาวน์โหลดเอกสาร (Document Center)</h2>
+                        <p class="text-xs text-gray-500 mt-1">รายการเอกสารใบงานบริการ A4 ทั้งหมดในระบบ สามารถเปิดพรีวิวและพิมพ์/ดาวน์โหลดเป็น PDF ได้ทันที</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                        <!-- Category Filter -->
+                        <select id="downloadFilterCategory" onchange="renderDownloadList()" oninput="renderDownloadList()" class="px-3 py-2 border border-gray-300 rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-white shadow-sm font-medium">
+                            <option value="">ทุกหมวดหมู่</option>
+                            <option value="ช่างซักรีด">ช่างซักรีด</option>
+                            <option value="ทีมผ้า">ทีมผ้า</option>
+                            <option value="ช่างโรงงาน">ช่างโรงงาน</option>
+                        </select>
+
+                        <!-- Date Range Filters -->
+                        <div class="flex items-center gap-1.5 bg-white border border-gray-300 rounded-xl px-3 py-1.5 shadow-sm text-xs">
+                            <span class="text-gray-500 font-medium whitespace-nowrap"><i class="fa-regular fa-calendar mr-1"></i>เริ่ม:</span>
+                            <input type="date" id="downloadStartDate" onchange="renderDownloadList()" oninput="renderDownloadList()" class="outline-none bg-transparent text-gray-700 font-medium">
+                            <span class="text-gray-400 mx-0.5">-</span>
+                            <span class="text-gray-500 font-medium whitespace-nowrap">ถึง:</span>
+                            <input type="date" id="downloadEndDate" onchange="renderDownloadList()" oninput="renderDownloadList()" class="outline-none bg-transparent text-gray-700 font-medium">
+                        </div>
+
+                        <!-- Real-time Search Input -->
+                        <input type="text" id="downloadSearchInput" oninput="renderDownloadList()" onkeyup="renderDownloadList()" placeholder="ค้นหา Ticket ID, สถานที่/ลูกค้า, ผู้แจ้ง..." class="px-3.5 py-2 border border-gray-300 rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-white flex-1 md:w-64 shadow-sm">
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm overflow-x-auto custom-scrollbar border">
+                    <table class="w-full text-left min-w-[900px]">
+                        <thead class="bg-gray-50 border-b">
+                            <tr>
+                                <th class="p-4 font-semibold text-sm">วันที่/เวลา</th>
+                                <th class="p-4 font-semibold text-sm">Ticket ID</th>
+                                <th class="p-4 font-semibold text-sm">หมวดหมู่</th>
+                                <th class="p-4 font-semibold text-sm">หัวข้อ/บริการ</th>
+                                <th class="p-4 font-semibold text-sm">สถานที่/ลูกค้า</th>
+                                <th class="p-4 font-semibold text-sm">สถานะ</th>
+                                <th class="p-4 font-semibold text-sm text-center">ดาวน์โหลด / พิมพ์</th>
+                            </tr>
+                        </thead>
+                        <tbody id="downloadTableBody" class="divide-y divide-gray-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
 
         </div>
     </main>
@@ -839,7 +1028,7 @@
             <h3 id="confirmTitle" class="text-lg font-bold mb-2">ยืนยันการดำเนินการ</h3>
             <div id="confirmText" class="text-sm text-gray-600 mb-6"></div>
             <div class="flex gap-3">
-                <button onclick="closeConfirmModal()" class="flex-1 bg-gray-100 text-gray-700 rounded-lg py-2 font-medium hover:bg-gray-200">ยกเลิก</button>
+                <button onclick="closeConfirmModal()" class="flex-1 bg-gray-100 text-black rounded-lg py-2 font-medium hover:bg-gray-200">ยกเลิก</button>
                 <button id="confirmBtn" class="flex-1 bg-red-600 text-white rounded-lg py-2 font-medium hover:bg-red-700 shadow-sm">ยืนยัน</button>
             </div>
         </div>
@@ -874,7 +1063,7 @@
                 <button id="modal-btn-approve" class="px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold flex items-center gap-2 shadow-sm transition-all"><i class="fa-solid fa-circle-check"></i> อนุมัติ</button>
                 <button id="modal-btn-return" class="px-5 py-2.5 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 font-semibold flex items-center gap-2 shadow-sm transition-all"><i class="fa-solid fa-arrow-rotate-left"></i> ตีกลับแก้ไข</button>
                 <button id="modal-btn-reject" class="px-5 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 font-semibold flex items-center gap-2 shadow-sm transition-all"><i class="fa-solid fa-circle-xmark"></i> ไม่อนุมัติ</button>
-                <button onclick="closeApprovePreviewModal()" class="px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-semibold transition-colors">ปิด</button>
+                <button onclick="closeApprovePreviewModal()" class="px-5 py-2.5 border border-gray-300 text-black rounded-lg hover:bg-gray-50 font-semibold transition-colors">ปิด</button>
             </div>
         </div>
     </div>
@@ -886,7 +1075,7 @@
             <h3 class="text-lg font-bold mb-3 text-gray-800 flex items-center gap-2">
                 <i class="fa-solid fa-user-plus text-green-600"></i> เลือกผู้มีสิทธิ์รับงานเพื่อจ่ายงาน
             </h3>
-            <p class="text-xs text-gray-500 mb-4">ระบบคัดเลือกผู้มีสิทธิ์และสิทธิ์ตามแผนก/ประเภทงานแล้ว สามารถเลือกได้หลายคน</p>
+            <p class="text-xs text-black mb-4">ระบบคัดเลือกผู้มีสิทธิ์และสิทธิ์ตามแผนก/ประเภทงานแล้ว สามารถเลือกได้หลายคน</p>
             <div id="assignWorkersList" class="space-y-2 max-h-[300px] overflow-y-auto custom-scrollbar p-1">
                 <!-- Checkboxes will be rendered here -->
             </div>
@@ -934,6 +1123,7 @@
         
         let db = { users: [], tickets: [], customers: [], dropdowns: { locations: [], issueTypes: [], departments: [], branches: [] } };
         let currentUser = null;
+        const val = (v) => (v && v !== '-') ? v : '-';
 
         const roleOptions = ['Admin', 'Manager', 'ทีมช่าง', 'ทีมผ้า', 'ทีมโรงงาน', 'User'];
         const approveLevelOptions = ['Level1', 'Level2', 'Level1+Level2', 'ไม่มีสิทธิ์อนุมัติ'];
@@ -1086,10 +1276,11 @@
                     return;
                 }
                 
-                // โหลดข้อมูลตามหลังมาเงียบ ๆ ในเบื้องหลัง
+                showGlobalLoader();
                 fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'getAppData' }) })
                 .then(res => res.json())
                 .then(data => {
+                    hideGlobalLoader();
                     if(data.status === 'success') {
                         db = data.data;
                         const deptDatalist = document.getElementById('dept-datalist');
@@ -1111,7 +1302,10 @@
                             logout();
                         }
                     }
-                }).catch(err => console.log('โหลดข้อมูลเบื้องหลังล้มเหลว:', err));
+                }).catch(err => {
+                    hideGlobalLoader();
+                    console.log('โหลดข้อมูลเบื้องหลังล้มเหลว:', err);
+                });
             }
         };
 
@@ -1164,6 +1358,7 @@
             }
             updateDashboard();
             renderHistory();
+            renderDownloadList();
             renderCustomers();
             renderDropdowns();
             renderAcceptJobList();
@@ -1187,9 +1382,10 @@
             const targetView = document.getElementById('view-' + viewId);
             if (targetView) targetView.classList.remove('hidden');
             
-            if(element) {
-                document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('menu-active'));
-                element.classList.add('menu-active');
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('menu-active'));
+            let activeNavItem = element || document.querySelector(`.menu-item[onclick*="'${viewId}'"]`);
+            if (activeNavItem) {
+                activeNavItem.classList.add('menu-active');
             }
             if(window.innerWidth < 768) closeSidebarMobile();
             
@@ -1199,10 +1395,14 @@
                 renderEditTicketList();
             } else if (viewId === 'accept-job') {
                 renderAcceptJobList();
+            } else if (viewId === 'download') {
+                renderDownloadList();
+            } else if (viewId === 'history') {
+                renderHistory();
             }
 
             // ดึงข้อมูลล่าสุดในพื้นหลังและอัปเดต UI หลังจากเปลี่ยนหน้าแล้ว
-            const dataViews = ['dashboard', 'approve', 'edit-ticket-list', 'accept-job', 'history', 'customers', 'dropdowns', 'user-roles'];
+            const dataViews = ['dashboard', 'approve', 'edit-ticket-list', 'accept-job', 'history', 'download', 'customers', 'dropdowns', 'user-roles'];
             if (dataViews.includes(viewId)) {
                 showGlobalLoader();
                 try {
@@ -1223,6 +1423,12 @@
                         }
                         if (viewId === 'accept-job' && !document.getElementById('view-accept-job').classList.contains('hidden')) {
                             renderAcceptJobList();
+                        }
+                        if (viewId === 'history' && !document.getElementById('view-history').classList.contains('hidden')) {
+                            renderHistory();
+                        }
+                        if (viewId === 'download' && !document.getElementById('view-download').classList.contains('hidden')) {
+                            renderDownloadList();
                         }
                     }
                 } catch (err) {
@@ -1709,24 +1915,465 @@
             }).catch(err => showModalError('ข้อผิดพลาดการเชื่อมต่อ', err));
         }
 
+        function updateMenuBadges() {
+            if (!currentUser) return;
+
+            // 1. Badge อนุมัติงาน (งานรอดำเนินการ)
+            const approveCount = db.tickets.filter(t => t.status === 'รอดำเนินการ' || t.status === 'รอการตรวจสอบ' || t.status === 'รออนุมัติ').length;
+            const badgeApprove = document.getElementById('badge-approve');
+            if (badgeApprove) {
+                if (approveCount > 0 && (currentUser.approveLevel === 'Level1' || currentUser.approveLevel === 'Level1+Level2')) {
+                    badgeApprove.textContent = approveCount;
+                    badgeApprove.classList.remove('hidden');
+                } else {
+                    badgeApprove.classList.add('hidden');
+                }
+            }
+
+            // 2. Badge รับงาน (งานอนุมัติแล้ว รอรับงาน)
+            let acceptCount = 0;
+            if (currentUser.role === 'Admin' || currentUser.role === 'Manager') {
+                acceptCount = db.tickets.filter(t => t.status === 'อนุมัติแล้ว').length;
+            } else {
+                acceptCount = db.tickets.filter(t => {
+                    if (t.status !== 'อนุมัติแล้ว') return false;
+                    if (t.assignedUsers && Array.isArray(t.assignedUsers) && t.assignedUsers.length > 0) {
+                        return t.assignedUsers.includes(currentUser.id) || t.assignedUsers.includes(currentUser.name);
+                    }
+                    if (currentUser.role === 'ทีมช่าง' && t.category === 'ช่างซักรีด') return true;
+                    if (currentUser.role === 'ทีมผ้า' && t.category === 'ทีมผ้า') return true;
+                    if (currentUser.role === 'ทีมโรงงาน' && t.category === 'ช่างโรงงาน') return true;
+                    return false;
+                }).length;
+            }
+            const badgeAccept = document.getElementById('badge-accept-job');
+            if (badgeAccept) {
+                if (acceptCount > 0) {
+                    badgeAccept.textContent = acceptCount;
+                    badgeAccept.classList.remove('hidden');
+                } else {
+                    badgeAccept.classList.add('hidden');
+                }
+            }
+
+            // 3. Badge แก้ไขใบงาน (งานโดนตีกลับแก้ไข)
+            const returnedTickets = db.tickets.filter(t => t.status === 'ตีกลับแก้ไข' && (t.creatorId === currentUser.id || t.reqDept === currentUser.dept));
+            const badgeEdit = document.getElementById('badge-edit-ticket');
+            if (badgeEdit) {
+                if (returnedTickets.length > 0) {
+                    badgeEdit.textContent = returnedTickets.length;
+                    badgeEdit.classList.remove('hidden');
+                } else {
+                    badgeEdit.classList.add('hidden');
+                }
+            }
+        }
+
         function updateDashboard() {
-            const newCount = db.tickets.filter(t => t.status === 'รอดำเนินการ').length;
+            const newCount = db.tickets.filter(t => t.status === 'รอดำเนินการ' || t.status === 'รอการตรวจสอบ' || t.status === 'รออนุมัติ').length;
+            const returnedCount = db.tickets.filter(t => t.status === 'ตีกลับแก้ไข').length;
+            const approvedCount = db.tickets.filter(t => t.status === 'อนุมัติแล้ว' || t.status === 'กำลังดำเนินงาน').length;
+            const rejectedCount = db.tickets.filter(t => t.status === 'ไม่อนุมัติ').length;
             const completeCount = db.tickets.filter(t => t.status === 'เสร็จสิ้น').length;
-            document.getElementById('dash-new').innerText = newCount;
-            document.getElementById('dash-pending').innerText = newCount; 
-            document.getElementById('dash-completed').innerText = completeCount;
+
+            if (document.getElementById('dash-new')) document.getElementById('dash-new').innerText = newCount;
+            if (document.getElementById('dash-returned-count')) document.getElementById('dash-returned-count').innerText = returnedCount;
+            if (document.getElementById('dash-pending')) document.getElementById('dash-pending').innerText = approvedCount; 
+            if (document.getElementById('dash-rejected-count')) document.getElementById('dash-rejected-count').innerText = rejectedCount;
+            if (document.getElementById('dash-completed')) document.getElementById('dash-completed').innerText = completeCount;
+
+            renderApproveList();
+            renderEditTicketList();
+            renderAcceptJobList();
+            renderDownloadList();
+            updateMenuBadges();
+        }
+
+        function toggleCustomerHistory(groupId) {
+            const content = document.getElementById('history-content-' + groupId);
+            const icon = document.getElementById('history-icon-' + groupId);
+            if (content) {
+                content.classList.toggle('hidden');
+                if (icon) {
+                    icon.classList.toggle('rotate-180');
+                }
+            }
         }
 
         function renderHistory() {
-            const tbody = document.getElementById('historyTableBody');
-            tbody.innerHTML = '';
-            if(db.tickets.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-gray-400 bg-gray-50 rounded-b-lg">ยังไม่มีประวัติแจ้งงาน</td></tr>'; return;
+            const container = document.getElementById('historyContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (!db.tickets || db.tickets.length === 0) {
+                container.innerHTML = '<div class="bg-white p-8 rounded-xl border text-center text-gray-500">ยังไม่มีประวัติการแจ้งงานในระบบ</div>';
+                return;
             }
-            
+
+            const startDate = document.getElementById('historyStartDate') ? document.getElementById('historyStartDate').value : '';
+            const endDate = document.getElementById('historyEndDate') ? document.getElementById('historyEndDate').value : '';
+            const searchInput = document.getElementById('historySearchInput');
+            const searchText = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+            let startTs = startDate ? new Date(startDate + 'T00:00:00').getTime() : null;
+            let endTs = endDate ? new Date(endDate + 'T23:59:59').getTime() : null;
+
+            // Filter tickets by date range
+            const filteredTickets = db.tickets.filter(t => {
+                const tTime = new Date(t.timestamp).getTime();
+                if (startTs && tTime < startTs) return false;
+                if (endTs && tTime > endTs) return false;
+                return true;
+            });
+
+            if (filteredTickets.length === 0) {
+                container.innerHTML = '<div class="bg-white p-8 rounded-xl border text-center text-gray-500">ไม่พบประวัติการแจ้งงานในช่วงวันที่เลือก</div>';
+                return;
+            }
+
+            // Group tickets by normalized customer identity (name / phone)
+            const groups = [];
+
+            filteredTickets.forEach(t => {
+                const rawName = (t.custName || t.location || t.reqName || 'ไม่ระบุชื่อลูกค้า').trim();
+                const normName = rawName.replace(/\s+/g, '').toLowerCase();
+
+                const rawPhone = (t.custPhone || t.reqPhone || '').trim();
+                const normPhone = rawPhone.replace(/\D/g, '');
+
+                let matchedGroup = null;
+                if (normPhone && normPhone.length >= 7) {
+                    matchedGroup = groups.find(g => g.normPhone === normPhone);
+                }
+                if (!matchedGroup && normName && normName !== 'ไม่ระบุชื่อลูกค้า') {
+                    matchedGroup = groups.find(g => g.normName === normName);
+                }
+
+                if (matchedGroup) {
+                    matchedGroup.tickets.push(t);
+                    if (new Date(t.timestamp) > new Date(matchedGroup.latestTimestamp)) {
+                        matchedGroup.latestTimestamp = t.timestamp;
+                    }
+                    if (rawName && rawName.length > matchedGroup.displayName.length) {
+                        matchedGroup.displayName = rawName;
+                    }
+                    if (rawPhone && !matchedGroup.displayPhone) {
+                        matchedGroup.displayPhone = rawPhone;
+                    }
+                } else {
+                    groups.push({
+                        normName: normName,
+                        normPhone: normPhone,
+                        displayName: rawName,
+                        displayPhone: rawPhone,
+                        location: t.location || '-',
+                        latestTimestamp: t.timestamp,
+                        tickets: [t]
+                    });
+                }
+            });
+
+            // Sort customer groups by latest activity date descending
+            groups.sort((a, b) => new Date(b.latestTimestamp) - new Date(a.latestTimestamp));
+
+            // Filter groups by search query (Ticket ID, Location/Customer, Reporter Name, Customer Name)
+            const filteredGroups = groups.filter(g => {
+                if (!searchText) return true;
+                const matchName = g.displayName.toLowerCase().includes(searchText);
+                const matchPhone = (g.displayPhone || '').toLowerCase().includes(searchText);
+                const matchLoc = (g.location || '').toLowerCase().includes(searchText);
+                const matchTicket = g.tickets.some(t => 
+                    (t.id || '').toLowerCase().includes(searchText) || 
+                    (t.location || '').toLowerCase().includes(searchText) ||
+                    (t.reqName || '').toLowerCase().includes(searchText) ||
+                    (t.custName || '').toLowerCase().includes(searchText) ||
+                    (t.topic || '').toLowerCase().includes(searchText) ||
+                    (t.category || '').toLowerCase().includes(searchText)
+                );
+                return matchName || matchPhone || matchLoc || matchTicket;
+            });
+
+            if (filteredGroups.length === 0) {
+                container.innerHTML = '<div class="bg-white p-8 rounded-xl border text-center text-gray-500">ไม่พบประวัติการแจ้งงานที่ตรงตามเงื่อนไข</div>';
+                return;
+            }
+
             const canDelete = currentUser.role === 'Admin' || currentUser.role === 'Manager';
 
-            db.tickets.forEach(t => {
+            filteredGroups.forEach((g, idx) => {
+                const groupId = `group-${idx}`;
+                const latestDateStr = new Date(g.latestTimestamp).toLocaleString('th-TH');
+                
+                // Sort tickets inside group descending by timestamp
+                g.tickets.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+                let rowsHtml = '';
+                let ticketsToRender = g.tickets;
+                if (searchText) {
+                    const matchGroupOverview = g.displayName.toLowerCase().includes(searchText) || 
+                                                (g.displayPhone || '').toLowerCase().includes(searchText) || 
+                                                (g.location || '').toLowerCase().includes(searchText);
+                    if (!matchGroupOverview) {
+                        ticketsToRender = g.tickets.filter(t => 
+                            (t.id || '').toLowerCase().includes(searchText) || 
+                            (t.location || '').toLowerCase().includes(searchText) ||
+                            (t.reqName || '').toLowerCase().includes(searchText) ||
+                            (t.custName || '').toLowerCase().includes(searchText) ||
+                            (t.topic || '').toLowerCase().includes(searchText) ||
+                            (t.category || '').toLowerCase().includes(searchText)
+                        );
+                    }
+                }
+
+                ticketsToRender.forEach(t => {
+                    const ticketDate = new Date(t.timestamp).toLocaleString('th-TH');
+                    let statusColor = 'bg-gray-100 text-gray-800 border-gray-200';
+                    if (t.status === 'รอดำเนินการ') {
+                        statusColor = 'bg-yellow-100 text-yellow-800 border-yellow-200';
+                    } else if (t.status === 'อนุมัติแล้ว') {
+                        statusColor = 'bg-blue-100 text-blue-800 border-blue-200';
+                    } else if (t.status === 'ไม่อนุมัติ') {
+                        statusColor = 'bg-red-100 text-red-800 border-red-200';
+                    } else if (t.status === 'ตีกลับแก้ไข') {
+                        statusColor = 'bg-orange-100 text-orange-800 border-orange-200';
+                    } else if (t.status === 'กำลังดำเนินงาน') {
+                        statusColor = 'bg-indigo-100 text-indigo-800 border-indigo-200';
+                    } else if (t.status === 'เสร็จสิ้น') {
+                        statusColor = 'bg-green-100 text-green-800 border-green-200';
+                    }
+
+                    let extraStatusInfo = '';
+                    if (t.status === 'ไม่อนุมัติ' && t.rejectReason) {
+                        extraStatusInfo = `<div class="text-[10px] text-red-600 mt-1 max-w-[160px] truncate font-medium" title="${t.rejectReason}">เหตุผล: ${t.rejectReason}</div>`;
+                    } else if (t.status === 'ตีกลับแก้ไข' && t.returnDetails) {
+                        extraStatusInfo = `<div class="text-[10px] text-orange-600 mt-1 max-w-[160px] truncate font-medium" title="${t.returnDetails}">ตีกลับ: ${t.returnDetails}</div>`;
+                    }
+
+                    const deleteBtn = canDelete ? 
+                        `<button onclick="deleteTicket('${t.id}')" class="text-red-500 p-1.5 hover:bg-red-100 rounded-lg transition-colors" title="ลบใบงาน"><i class="fa-solid fa-trash"></i></button>` 
+                        : `<span class="text-gray-300"><i class="fa-solid fa-ban"></i></span>`;
+
+                    const previewBtn = `<button onclick="previewTicketA4('${t.id}')" class="text-blue-600 p-1.5 hover:bg-blue-100 rounded-lg transition-colors mr-1" title="ดูเอกสาร A4"><i class="fa-solid fa-file-invoice text-base"></i></button>`;
+
+                    let locDisplay = t.location || '-';
+                    if (t.custName && t.custName !== t.location) {
+                        locDisplay += `<div class="text-[11px] text-gray-500 font-medium">${t.custName}</div>`;
+                    }
+                    if (t.reqName) {
+                        locDisplay += `<div class="text-[11px] text-gray-400 mt-0.5"><i class="fa-regular fa-user mr-1"></i>${t.reqName}</div>`;
+                    }
+
+                    rowsHtml += `
+                        <tr class="hover:bg-blue-50/50 transition-colors">
+                            <td class="p-3.5 text-gray-600 text-xs">${ticketDate}</td>
+                            <td class="p-3.5 text-blue-600 font-bold text-xs">${t.id || 'ไม่มีรหัส'}</td>
+                            <td class="p-3.5 text-xs font-medium">${t.category}</td>
+                            <td class="p-3.5 text-xs font-medium text-gray-800">${t.topic}</td>
+                            <td class="p-3.5 text-xs text-gray-600">${locDisplay}</td>
+                            <td class="p-3.5">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusColor}">${t.status}</span>
+                                ${extraStatusInfo}
+                            </td>
+                            <td class="p-3.5 text-center whitespace-nowrap">${previewBtn} ${deleteBtn}</td>
+                        </tr>`;
+                });
+
+                const cardHtml = `
+                    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden transition-all duration-200">
+                        <div onclick="toggleCustomerHistory('${groupId}')" class="p-5 bg-gradient-to-r from-slate-50 to-white flex flex-col md:flex-row justify-between items-start md:items-center cursor-pointer hover:bg-gray-100/80 transition-colors gap-3">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-lg font-bold shrink-0 shadow-xs">
+                                    <i class="fa-solid fa-building-user"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h3 class="font-bold text-gray-800 text-base md:text-lg">${g.displayName}</h3>
+                                        <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full shadow-xs">แจ้งงาน ${g.tickets.length} ครั้ง</span>
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 mt-1">
+                                        ${g.displayPhone ? `<span><i class="fa-solid fa-phone text-gray-400 mr-1"></i>${g.displayPhone}</span>` : ''}
+                                        <span><i class="fa-solid fa-location-dot text-gray-400 mr-1"></i>${g.location}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 self-end md:self-center">
+                                <span class="text-xs text-gray-400 hidden sm:inline">แจ้งล่าสุด: ${latestDateStr}</span>
+                                <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-blue-50 transition-transform">
+                                    <i id="history-icon-${groupId}" class="fa-solid fa-chevron-down text-sm transition-transform duration-200"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Collapsible Table Content -->
+                        <div id="history-content-${groupId}" class="border-t border-gray-100 overflow-x-auto custom-scrollbar">
+                            <table class="w-full text-left min-w-[850px]">
+                                <thead class="bg-gray-50/80 border-b border-gray-100 text-xs text-gray-600 uppercase">
+                                    <tr>
+                                        <th class="p-3.5 font-semibold">วันที่/เวลา</th>
+                                        <th class="p-3.5 font-semibold">Ticket ID</th>
+                                        <th class="p-3.5 font-semibold">หมวดหมู่</th>
+                                        <th class="p-3.5 font-semibold">หัวข้อ/บริการ</th>
+                                        <th class="p-3.5 font-semibold">สถานที่/จุดบริการ</th>
+                                        <th class="p-3.5 font-semibold">สถานะ</th>
+                                        <th class="p-3.5 font-semibold text-center">จัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    ${rowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>`;
+
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        function exportHistoryToExcel() {
+            if (!db.tickets || db.tickets.length === 0) {
+                showModalError('ไม่มีข้อมูลส่งออก', 'ไม่พบรายการประวัติแจ้งงานในระบบ');
+                return;
+            }
+
+            const startDate = document.getElementById('historyStartDate') ? document.getElementById('historyStartDate').value : '';
+            const endDate = document.getElementById('historyEndDate') ? document.getElementById('historyEndDate').value : '';
+            const searchInput = document.getElementById('historySearchInput');
+            const searchText = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+            let startTs = startDate ? new Date(startDate + 'T00:00:00').getTime() : null;
+            let endTs = endDate ? new Date(endDate + 'T23:59:59').getTime() : null;
+
+            let exportTickets = db.tickets.filter(t => {
+                const tTime = new Date(t.timestamp).getTime();
+                if (startTs && tTime < startTs) return false;
+                if (endTs && tTime > endTs) return false;
+                if (searchText) {
+                    const matchName = (t.custName || t.location || t.reqName || '').toLowerCase().includes(searchText);
+                    const matchPhone = ((t.custPhone || '') + ' ' + (t.reqPhone || '')).toLowerCase().includes(searchText);
+                    const matchId = (t.id || '').toLowerCase().includes(searchText);
+                    const matchTopic = (t.topic || '').toLowerCase().includes(searchText);
+                    const matchCat = (t.category || '').toLowerCase().includes(searchText);
+                    const matchLoc = (t.location || '').toLowerCase().includes(searchText);
+                    const matchReqName = (t.reqName || '').toLowerCase().includes(searchText);
+                    const matchCustName = (t.custName || '').toLowerCase().includes(searchText);
+                    return matchName || matchPhone || matchId || matchTopic || matchCat || matchLoc || matchReqName || matchCustName;
+                }
+                return true;
+            });
+
+            if (exportTickets.length === 0) {
+                showModalError('ไม่มีข้อมูลส่งออก', 'ไม่พบรายการประวัติแจ้งงานตามเงื่อนไขช่วงวันที่หรือคำค้นหาที่ระบุ');
+                return;
+            }
+
+            exportTickets.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            let tableHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+            <head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>ประวัติแจ้งงาน</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head>
+            <body>
+            <table border="1">
+            <thead>
+                <tr style="background-color: #059669; color: #ffffff; font-weight: bold; text-align: center;">
+                    <th>ลำดับ</th>
+                    <th>วันที่/เวลา</th>
+                    <th>Ticket ID</th>
+                    <th>ชื่อลูกค้า/สถานที่</th>
+                    <th>เบอร์โทรศัพท์</th>
+                    <th>หมวดหมู่</th>
+                    <th>หัวข้อ/บริการ</th>
+                    <th>รายละเอียดความเสียหาย</th>
+                    <th>ผู้แจ้งงาน</th>
+                    <th>แผนก/หน่วยงาน</th>
+                    <th>ศูนย์สาขา</th>
+                    <th>สถานะ</th>
+                    <th>หมายเหตุ/เหตุผล</th>
+                </tr>
+            </thead>
+            <tbody>`;
+
+            exportTickets.forEach((t, i) => {
+                const date = new Date(t.timestamp).toLocaleString('th-TH');
+                const cust = (t.custName || t.location || t.reqName || '-').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const phone = (t.custPhone || t.reqPhone || '-').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const detail = (t.detail || '').replace(/[\r\n]+/g, ' ').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                let remark = '';
+                if (t.status === 'ไม่อนุมัติ' && t.rejectReason) remark = 'เหตุผล: ' + t.rejectReason;
+                if (t.status === 'ตีกลับแก้ไข' && t.returnDetails) remark = 'ตีกลับ: ' + t.returnDetails;
+                remark = remark.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+                tableHtml += `<tr>
+                    <td style="text-align: center;">${i + 1}</td>
+                    <td>${date}</td>
+                    <td style="text-align: center;">${t.id || '-'}</td>
+                    <td>${cust}</td>
+                    <td>${phone}</td>
+                    <td>${t.category || '-'}</td>
+                    <td>${t.topic || '-'}</td>
+                    <td>${detail}</td>
+                    <td>${t.reqName || '-'}</td>
+                    <td>${t.reqDept || '-'}</td>
+                    <td>${t.reqBranch || '-'}</td>
+                    <td style="text-align: center;">${t.status || '-'}</td>
+                    <td>${remark}</td>
+                </tr>`;
+            });
+
+            tableHtml += `</tbody></table></body></html>`;
+
+            const blob = new Blob(['\uFEFF' + tableHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const today = new Date().toISOString().slice(0, 10);
+            a.download = `LDT_Job_History_${today}.xls`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function renderDownloadList() {
+            const tbody = document.getElementById('downloadTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            if (!db.tickets || db.tickets.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-gray-500 bg-gray-50 rounded-b-lg">ยังไม่มีเอกสารใบงานในระบบ</td></tr>';
+                return;
+            }
+
+            const catFilter = document.getElementById('downloadFilterCategory') ? document.getElementById('downloadFilterCategory').value : '';
+            const startDate = document.getElementById('downloadStartDate') ? document.getElementById('downloadStartDate').value : '';
+            const endDate = document.getElementById('downloadEndDate') ? document.getElementById('downloadEndDate').value : '';
+            const searchText = document.getElementById('downloadSearchInput') ? document.getElementById('downloadSearchInput').value.trim().toLowerCase() : '';
+
+            let startTs = startDate ? new Date(startDate + 'T00:00:00').getTime() : null;
+            let endTs = endDate ? new Date(endDate + 'T23:59:59').getTime() : null;
+
+            const filteredTickets = db.tickets.filter(t => {
+                if (catFilter && t.category !== catFilter) return false;
+
+                const tTime = new Date(t.timestamp).getTime();
+                if (startTs && tTime < startTs) return false;
+                if (endTs && tTime > endTs) return false;
+
+                if (searchText) {
+                    const matchId = (t.id || '').toLowerCase().includes(searchText);
+                    const matchTopic = (t.topic || '').toLowerCase().includes(searchText);
+                    const matchLocation = (t.location || '').toLowerCase().includes(searchText);
+                    const matchReqName = (t.reqName || '').toLowerCase().includes(searchText);
+                    const matchCustName = (t.custName || '').toLowerCase().includes(searchText);
+                    const matchPhone = ((t.custPhone || '') + ' ' + (t.reqPhone || '')).toLowerCase().includes(searchText);
+                    return matchId || matchTopic || matchLocation || matchReqName || matchCustName || matchPhone;
+                }
+                return true;
+            });
+
+            if (filteredTickets.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-gray-500 bg-gray-50 rounded-b-lg">ไม่พบเอกสารใบงานที่ตรงตามเงื่อนไข</td></tr>';
+                return;
+            }
+
+            filteredTickets.forEach(t => {
                 const date = new Date(t.timestamp).toLocaleString('th-TH');
                 let statusColor = 'bg-gray-100 text-gray-800 border-gray-200';
                 if (t.status === 'รอดำเนินการ') {
@@ -1742,45 +2389,42 @@
                 } else if (t.status === 'เสร็จสิ้น') {
                     statusColor = 'bg-green-100 text-green-800 border-green-200';
                 }
-                
-                let extraStatusInfo = '';
-                if (t.status === 'ไม่อนุมัติ' && t.rejectReason) {
-                    extraStatusInfo = `<div class="text-[10px] text-red-600 mt-1 max-w-[150px] truncate font-medium" title="${t.rejectReason}">เหตุผล: ${t.rejectReason}</div>`;
-                } else if (t.status === 'ตีกลับแก้ไข' && t.returnDetails) {
-                    extraStatusInfo = `<div class="text-[10px] text-orange-600 mt-1 max-w-[150px] truncate font-medium" title="${t.returnDetails}">ตีกลับ: ${t.returnDetails}</div>`;
+
+                const printBtn = `<button onclick="previewTicketA4('${t.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium shadow-sm transition-colors" title="พิมพ์/ดาวน์โหลดเอกสาร A4"><i class="fa-solid fa-file-pdf"></i><span>ดาวน์โหลด A4</span></button>`;
+
+                let locDisplay = t.location || '-';
+                if (t.custName && t.custName !== t.location) {
+                    locDisplay += `<div class="text-xs text-gray-500 font-medium">${t.custName}</div>`;
                 }
-                
-                const deleteBtn = canDelete ? 
-                    `<button onclick="deleteTicket('${t.id}')" class="text-red-500 p-2 hover:bg-red-100 rounded-lg transition-colors" title="ลบข้อมูลและรูปภาพ"><i class="fa-solid fa-trash"></i></button>` 
-                    : `<span class="text-gray-300" title="ไม่มีสิทธิ์ลบ"><i class="fa-solid fa-ban"></i></span>`;
-                
-                const previewBtn = `<button onclick="previewTicketA4('${t.id}')" class="text-blue-600 p-2 hover:bg-blue-100 rounded-lg transition-colors mr-2" title="พรีวิว A4"><i class="fa-solid fa-file-invoice text-lg"></i></button>`;
+                if (t.reqName) {
+                    locDisplay += `<div class="text-[11px] text-gray-400 mt-0.5"><i class="fa-regular fa-user mr-1"></i>${t.reqName}</div>`;
+                }
 
                 tbody.innerHTML += `
                     <tr class="hover:bg-blue-50 transition-colors">
                         <td class="p-4 text-gray-600">${date}</td>
-                        <td class="p-4 text-blue-600 font-medium">${t.id || 'ไม่มีรหัส'}</td>
-                        <td class="p-4">${t.category}</td>
-                        <td class="p-4 font-medium">${t.topic}</td>
-                        <td class="p-4 text-gray-600">${t.location}</td>
+                        <td class="p-4 text-blue-600 font-bold">${t.id || 'ไม่มีรหัส'}</td>
+                        <td class="p-4 font-medium">${t.category}</td>
+                        <td class="p-4 font-medium text-gray-800">${t.topic}</td>
+                        <td class="p-4 text-gray-600">${locDisplay}</td>
                         <td class="p-4">
                             <span class="px-3 py-1 rounded-full text-xs font-semibold border ${statusColor}">${t.status}</span>
-                            ${extraStatusInfo}
                         </td>
-                        <td class="p-4 text-center whitespace-nowrap">${previewBtn} ${deleteBtn}</td>
+                        <td class="p-4 text-center whitespace-nowrap">${printBtn}</td>
                     </tr>`;
             });
         }
         
         function previewTicketA4(ticketId) {
-            const ticket = db.tickets.find(t => t.id === ticketId);
+            const ticket = (typeof ticketId === 'object' && ticketId !== null) ? ticketId : db.tickets.find(t => t.id === ticketId);
             if (!ticket) {
                 showModalError('ไม่พบข้อมูล', 'ไม่พบข้อมูลใบงานนี้ในระบบ');
                 return;
             }
 
+            const val = (v) => (v && v !== '-') ? `<span class="pen-blue">${v}</span>` : '';
             const formatThaiDate = (dateStr) => {
-                if (!dateStr || dateStr === '-') return '-';
+                if (!dateStr || dateStr === '-') return '';
                 try {
                     const parts = dateStr.split('-');
                     if (parts.length === 3) {
@@ -1809,205 +2453,134 @@
                 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
                 <script src="https://cdn.tailwindcss.com"><\/script>
                 <style>
-                    body {
-                        font-family: 'Sarabun', sans-serif;
-                        background-color: #f8fafc;
-                        margin: 0;
-                        padding: 20px 0;
-                    }
-                    .print-page {
-                        background-color: #ffffff;
-                        width: 210mm;
-                        height: 297mm;
-                        padding: 15mm 20mm;
-                        box-sizing: border-box;
-                        position: relative;
-                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-                        border: 1px solid #e2e8f0;
-                        margin: 0 auto;
-                        display: flex;
-                        flex-direction: column;
-                        justify-content: space-between;
-                    }
-                    .print-content {
-                        flex-grow: 1;
-                        margin-bottom: 50mm;
-                    }
-                    .print-footer {
-                        position: absolute;
-                        bottom: 0;
-                        left: 0;
-                        right: 0;
-                    }
-                    .dotted-line {
-                        border-bottom: 1px dotted #94a3b8;
-                        display: inline-block;
-                        flex-grow: 1;
-                        margin-left: 6px;
-                        min-height: 20px;
-                    }
-                    .watermark {
-                        position: absolute;
-                        top: 50%;
-                        left: 50%;
-                        transform: translate(-50%, -50%) rotate(-25deg);
-                        width: 100mm;
-                        height: 100mm;
-                        opacity: 0.05;
-                        pointer-events: none;
-                        z-index: 0;
-                        background-image: url('https://lh3.googleusercontent.com/d/1kH8HErbms_U0xnoiJ7jlW7r79FK3hXeB');
-                        background-position: center;
-                        background-repeat: no-repeat;
-                        background-size: contain;
-                    }
-                    .reject-banner {
-                        position: absolute;
-                        top: 35%;
-                        left: 5%;
-                        right: 5%;
-                        text-align: center;
-                        transform: rotate(-25deg);
-                        font-size: 56px;
-                        font-weight: 800;
-                        color: rgba(239, 68, 68, 0.16);
-                        border: 8px solid rgba(239, 68, 68, 0.16);
-                        padding: 15px 30px;
-                        border-radius: 20px;
-                        z-index: 50;
-                        pointer-events: none;
-                        white-space: nowrap;
-                    }
-                    @page {
-                        size: A4 portrait;
-                        margin: 0;
-                    }
-                    @media print {
-                        body {
-                            background: none !important;
-                            padding: 0 !important;
-                            margin: 0 !important;
-                        }
-                        .no-print {
-                            display: none !important;
-                        }
-                        .print-page {
-                            width: 210mm !important;
-                            height: 297mm !important;
-                            margin: 0 !important;
-                            padding: 15mm 20mm !important;
-                            box-shadow: none !important;
-                            border: none !important;
-                            page-break-after: avoid;
-                            page-break-before: avoid;
-                            page-break-inside: avoid;
-                        }
-                    }
+                    body { font-family: 'Sarabun', sans-serif; background-color: #f8fafc; margin: 0; padding: 20px 0; }
+                    .print-page { background-color: #ffffff; width: 210mm; height: 297mm; padding: 15mm 20mm; box-sizing: border-box; position: relative; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); border: 1px solid #e2e8f0; margin: 0 auto; display: flex; flex-direction: column; justify-content: space-between; }
+                    .print-content { flex-grow: 1; }
+                    .dotted-line { border-bottom: 1px dotted #000000; display: inline-block; flex-grow: 1; margin-left: 6px; min-height: 20px; } .pen-blue { color: #002b80; font-weight: 700; }
+                    .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100mm; height: 100mm; opacity: 0.05; pointer-events: none; z-index: 0; background-image: url('https://lh3.googleusercontent.com/d/1kH8HErbms_U0xnoiJ7jlW7r79FK3hXeB'); background-position: center; background-repeat: no-repeat; background-size: contain; }
+                    .reject-banner { position: absolute; top: 35%; left: 5%; right: 5%; text-align: center; transform: rotate(-25deg); font-size: 56px; font-weight: 900; color: rgba(220, 38, 38, 0.75); border: 8px solid rgba(220, 38, 38, 0.75); padding: 15px 30px; border-radius: 20px; z-index: 50; pointer-events: none; white-space: nowrap; }
+                    @page { size: A4 portrait; margin: 0; }
+                    @media print { body { background: none !important; padding: 0 !important; margin: 0 !important; } .no-print { display: none !important; } .print-page { width: 210mm !important; height: 297mm !important; margin: 0 !important; padding: 15mm 20mm !important; box-shadow: none !important; border: none !important; } }
                 </style>
             </head>
-            <body class="bg-slate-50 text-gray-800 p-4">
+            <body class="bg-slate-50 text-black p-4">
                 <div class="max-w-[210mm] mx-auto mb-4 flex justify-between items-center bg-white p-3 rounded-lg border shadow-sm no-print">
                     <span class="text-sm font-semibold text-gray-600">ตัวอย่างเอกสารใบงานบริการ A4</span>
                     <div class="flex gap-2">
                         <button onclick="window.print()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 font-medium text-sm flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg> พิมพ์เอกสาร / บันทึก PDF</button>
-                        <button onclick="window.close()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 font-medium text-sm">ปิดหน้าต่าง</button>
+                        <button onclick="window.close()" class="px-4 py-2 bg-gray-200 text-black rounded hover:bg-gray-300 font-medium text-sm">ปิดหน้าต่าง</button>
                     </div>
                 </div>
 
                 <div class="print-page">
-                    <!-- ลายน้ำ (Watermark) -->
                     <div class="watermark"></div>
                     ${ticket.status === 'ไม่อนุมัติ' ? `<div class="reject-banner">ไม่อนุมัติใบงาน</div>` : ''}
                     
                     <div class="relative z-10 flex-grow flex flex-col justify-between">
                         <div class="print-content">
-                            <div class="flex justify-between items-start border-b-2 border-gray-100 pb-4 mb-4">
+
+                            <!-- ===== HEADER ===== -->
+                            <div class="flex justify-between items-start pb-3 mb-3" style="border-bottom: 2px solid #000000;">
                                 <div class="flex items-center gap-3">
                                     <img src="https://lh3.googleusercontent.com/d/1kH8HErbms_U0xnoiJ7jlW7r79FK3hXeB" alt="Logo" class="h-14 w-14 object-contain">
-                                    <div class="flex flex-col text-[10px] text-gray-500 leading-normal">
-                                        <span class="font-bold text-gray-800 text-[11px]">บริษัท พีรพัฒน์ เทคโนโลยี จำกัด (มหาชน)</span>
+                                    <div class="flex flex-col text-[10px] text-black leading-normal">
+                                        <span class="font-bold text-black text-[11px]">บริษัท พีรพัฒน์ เทคโนโลยี จำกัด (มหาชน)</span>
                                         <span>406 ถนนรัชดาภิเษก แขวงสามเสนนอก</span>
                                         <span>เขตห้วยขวาง กรุงเทพฯ 10310</span>
                                     </div>
                                 </div>
                                 <div class="text-right">
-                                    <div class="text-xs text-gray-400">เลขที่เอกสาร</div>
-                                    <div class="text-base font-bold text-blue-600">${ticket.id}</div>
+                                    <div class="text-xs font-semibold text-black">เลขที่เอกสาร</div>
+                                    <div class="text-xs font-bold mt-0.5 pen-blue">${ticket.id}</div>
                                 </div>
                             </div>
 
-                            <div class="text-center mb-6">
-                                <h1 class="text-xl font-bold text-sky-955">ใบแจ้งงานบริการเทคนิคช่าง</h1>
+                            <!-- ===== DOCUMENT TITLE ===== -->
+                            <div class="text-center mb-4">
+                                <h1 class="text-lg font-bold text-black">
+                                    ${ticket.category === 'ช่างซักรีด' ? 'ใบแจ้งงานบริการช่างซักรีด' : ticket.category === 'ทีมผ้า' ? 'ใบแจ้งงานบริการทีมผ้า' : ticket.category === 'ช่างโรงงาน' ? 'ใบแจ้งงานบริการช่างโรงงาน' : 'ใบแจ้งงานบริการเทคนิคช่าง'}
+                                </h1>
                             </div>
 
-                        <div class="mb-6">
-                            <h2 class="text-[12px] font-bold text-sky-900 border-b pb-1 mb-2">ข้อมูลผู้แจ้งงาน</h2>
+                            <!-- ===== REQUESTER INFO ===== -->
+                            <div class="mb-4">
+                                <h2 class="text-[11px] font-bold border-b border-black pb-1 mb-2 uppercase tracking-wide text-black">ข้อมูลผู้แจ้งงาน</h2>
+                                <div class="grid grid-cols-2 gap-y-1.5 text-[11px]">
+                                    <div class="flex items-center">
+                                        <span class="font-bold text-black whitespace-nowrap">ชื่อ-นามสกุลผู้แจ้ง:</span>
+                                        <span class="dotted-line pl-2">${val(ticket.reqName)}</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="font-bold text-black whitespace-nowrap">เบอร์ติดต่อ:</span>
+                                        <span class="dotted-line pl-2">${val(ticket.reqPhone)}</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="font-bold text-black whitespace-nowrap">หน่วยงาน/แผนก:</span>
+                                        <span class="dotted-line pl-2">${val(ticket.reqDept)}</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="font-bold text-black whitespace-nowrap">ศูนย์สาขา:</span>
+                                        <span class="dotted-line pl-2">${val(ticket.reqBranch)}</span>
+                                    </div>
+                                    <div class="flex items-center col-span-2">
+                                        <span class="font-bold text-black whitespace-nowrap">วันที่แจ้งงาน:</span>
+                                        <span class="dotted-line pl-2">${val(ticket.reqDate)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ===== JOB TYPE SECTION ===== -->
+                            <div class="mb-4">
+                                <h2 class="text-[11px] font-bold border-b border-black pb-1 mb-2 uppercase tracking-wide flex items-center text-black">
+                                    <span class="whitespace-nowrap">ประเภทของงาน:</span>
+                                    <span class="dotted-line pl-2 font-bold pen-blue text-[11px]">${val(ticket.jobType || ticket.factoryServiceType || ticket.topic)}</span>
+                                </h2>
+                                ${(ticket.fabricAmount || (ticket.category === 'ช่างโรงงาน' && ticket.factoryMachineGroup)) ? `
+                                <div class="text-[11px] flex flex-col gap-1.5 mt-1.5">
+                                    ${ticket.fabricAmount ? `
+                                    <div class="flex items-center">
+                                        <span class="font-bold text-black whitespace-nowrap">จำนวนผ้าที่ส่งตัวอย่าง:</span>
+                                        <span class="dotted-line pl-2">${ticket.fabricAmount} ชิ้น</span>
+                                    </div>` : ''}
+                                    ${ticket.category === 'ช่างโรงงาน' && ticket.factoryMachineGroup ? `
+                                    <div class="flex items-center">
+                                        <span class="font-bold text-black whitespace-nowrap">กลุ่มเครื่องจักร:</span>
+                                        <span class="dotted-line pl-2">${ticket.factoryMachineGroup}</span>
+                                    </div>` : ''}
+                                </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- ===== LOCATION / DETAILS SECTION (per category) ===== -->
+                            <div class="mb-4">
+                                <h2 class="text-[11px] font-bold border-b border-black pb-1 mb-2 uppercase tracking-wide text-black">
+                                    ${ticket.category === 'ช่างซักรีด' || ticket.category === 'ทีมผ้า' ? 'ข้อมูลสถานที่และผู้ติดต่อหน้างาน' : ticket.category === 'ช่างโรงงาน' ? 'ข้อมูลเครื่องจักรและการจัดส่ง' : 'สถานที่ปฏิบัติงาน'}
+                                </h2>
+
+                                ${(ticket.category === 'ช่างซักรีด' || ticket.category === 'ทีมผ้า') ? `
                             <div class="grid grid-cols-2 gap-y-1.5 text-[11px]">
-                                <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">ชื่อ-นามสกุลผู้แจ้ง:</span>
-                                    <span class="dotted-line pl-2">${ticket.reqName || '-'}</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">เบอร์ติดต่อ:</span>
-                                    <span class="dotted-line pl-2">${ticket.reqPhone || '-'}</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">หน่วยงาน/แผนก:</span>
-                                    <span class="dotted-line pl-2">${ticket.reqDept || '-'}</span>
-                                </div>
-                                <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">ศูนย์สาขา:</span>
-                                    <span class="dotted-line pl-2">${ticket.reqBranch || '-'}</span>
+                                <div class="flex items-center col-span-2">
+                                    <span class="font-bold text-black whitespace-nowrap">ชื่อลูกค้า/สถานที่:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.custName)}</span>
                                 </div>
                                 <div class="flex items-center col-span-2">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">วันที่แจ้งงาน:</span>
-                                    <span class="dotted-line pl-2">${ticket.reqDate || '-'}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mb-6">
-                            <h2 class="text-[12px] font-bold text-sky-900 border-b pb-1 mb-2">ประเภทของงาน</h2>
-                            <div class="text-[11px] flex flex-col gap-1.5">
-                                <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">ประเภทของงาน:</span>
-                                    <span class="dotted-line pl-2 font-semibold text-gray-800">${ticket.jobType || ticket.factoryServiceType || ticket.topic || '-'}</span>
-                                </div>
-                                ${ticket.fabricAmount ? `
-                                <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">จำนวนผ้าที่ส่งตัวอย่าง:</span>
-                                    <span class="dotted-line pl-2">${ticket.fabricAmount} ชิ้น</span>
-                                </div>` : ''}
-                            </div>
-                        </div>
-
-                        <div class="mb-6">
-                            <h2 class="text-[12px] font-bold text-sky-900 border-b pb-1 mb-2">สถานที่ปฏิบัติงานและข้อมูลหน้างาน</h2>
-                            
-                            ${(ticket.category === 'ช่างซักรีด' || ticket.category === 'ทีมผ้า') ? `
-                            <div class="grid grid-cols-2 gap-y-1.5 text-[11px]">
-                                <div class="flex items-center col-span-2">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">ชื่อลูกค้า/สถานที่:</span>
-                                    <span class="dotted-line pl-2">${ticket.custName || '-'}</span>
-                                </div>
-                                <div class="flex items-center col-span-2">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">ที่อยู่ลูกค้า:</span>
-                                    <span class="dotted-line pl-2">${ticket.custAddress || '-'}</span>
+                                    <span class="font-bold text-black whitespace-nowrap">ที่อยู่ลูกค้า:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.custAddress)}</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">ผู้ติดต่อหน้างาน:</span>
-                                    <span class="dotted-line pl-2">${ticket.contactName || '-'}</span>
+                                    <span class="font-bold text-black whitespace-nowrap">ผู้ติดต่อหน้างาน:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.contactName)}</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">ตำแหน่งผู้ติดต่อ:</span>
-                                    <span class="dotted-line pl-2">${ticket.contactPosition || '-'}</span>
+                                    <span class="font-bold text-black whitespace-nowrap">ตำแหน่งผู้ติดต่อ:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.contactPosition)}</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">เบอร์ติดต่อหน้างาน:</span>
-                                    <span class="dotted-line pl-2">${ticket.contactPhone || '-'}</span>
+                                    <span class="font-bold text-black whitespace-nowrap">เบอร์ติดต่อหน้างาน:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.contactPhone)}</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">วันที่ต้องการให้ดำเนินการ:</span>
+                                    <span class="font-bold text-black whitespace-nowrap">วันที่ต้องการให้ดำเนินการ:</span>
                                     <span class="dotted-line pl-2">${formatThaiDate(ticket.opDate)}</span>
                                 </div>
                             </div>
@@ -2016,46 +2589,46 @@
                             ${(ticket.category === 'ช่างโรงงาน') ? `
                             <div class="grid grid-cols-2 gap-y-1.5 text-[11px]">
                                 <div class="flex items-center col-span-2">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">ชื่อลูกค้าผู้สั่งประกอบ:</span>
-                                    <span class="dotted-line pl-2">${ticket.factoryCustomer || '-'}</span>
+                                    <span class="font-bold text-black whitespace-nowrap">ชื่อลูกค้าผู้สั่งประกอบ:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.factoryCustomer)}</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">กลุ่มเครื่องจักร:</span>
+                                    <span class="font-bold text-black whitespace-nowrap">กลุ่มเครื่องจักร:</span>
                                     <span class="dotted-line pl-2">${ticket.factoryMachineGroup || '-'}</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">ชื่อเครื่องจักร:</span>
-                                    <span class="dotted-line pl-2">${ticket.factoryMachineName || '-'}</span>
+                                    <span class="font-bold text-black whitespace-nowrap">ชื่อเครื่องจักร:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.factoryMachineName)}</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">รุ่นเครื่องจักร:</span>
-                                    <span class="dotted-line pl-2">${ticket.factoryMachineModel || '-'}</span>
+                                    <span class="font-bold text-black whitespace-nowrap">รุ่นเครื่องจักร:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.factoryMachineModel)}</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">Serial No:</span>
-                                    <span class="dotted-line pl-2">${ticket.factorySerialNo || '-'}</span>
+                                    <span class="font-bold text-black whitespace-nowrap">Serial No:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.factorySerialNo)}</span>
                                 </div>
                                 <div class="flex items-center col-span-2">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">การจัดส่งสินค้า:</span>
-                                    <span class="dotted-line pl-2">${ticket.shippingRequired || '-'}</span>
+                                    <span class="font-bold text-black whitespace-nowrap">การจัดส่งสินค้า:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.shippingRequired)}</span>
                                 </div>
                                 
                                 ${ticket.shippingRequired === 'มีการจัดส่ง' ? `
                                 <div class="flex items-center col-span-2">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">ส่งถึง (ชื่อผู้รับ):</span>
+                                    <span class="font-bold text-black whitespace-nowrap">ส่งถึง (ชื่อผู้รับ):</span>
                                     <span class="dotted-line pl-2">${ticket.shipName || '-'} (${ticket.shipPhone || '-'})</span>
                                 </div>
                                 <div class="flex items-center col-span-2">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">สถานที่จัดส่ง:</span>
-                                    <span class="dotted-line pl-2">${ticket.shipAddress || '-'}</span>
+                                    <span class="font-bold text-black whitespace-nowrap">สถานที่จัดส่ง:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.shipAddress)}</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">วันที่ส่งสินค้า:</span>
+                                    <span class="font-bold text-black whitespace-nowrap">วันที่ส่งสินค้า:</span>
                                     <span class="dotted-line pl-2">${formatThaiDate(ticket.shipDate)}</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">หมายเหตุการจัดส่ง:</span>
-                                    <span class="dotted-line pl-2">${ticket.shipNote || '-'}</span>
+                                    <span class="font-bold text-black whitespace-nowrap">หมายเหตุการจัดส่ง:</span>
+                                    <span class="dotted-line pl-2">${val(ticket.shipNote)}</span>
                                 </div>
                                 ` : ''}
                             </div>
@@ -2064,11 +2637,11 @@
                             ${(ticket.category !== 'ช่างซักรีด' && ticket.category !== 'ทีมผ้า' && ticket.category !== 'ช่างโรงงาน') ? `
                             <div class="grid grid-cols-2 gap-y-1.5 text-[11px]">
                                 <div class="flex items-center col-span-2">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">สถานที่ปฏิบัติงาน:</span>
+                                    <span class="font-bold text-black whitespace-nowrap">สถานที่ปฏิบัติงาน:</span>
                                     <span class="dotted-line pl-2">${ticket.location || '-'}</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <span class="font-medium text-gray-500 whitespace-nowrap">ประเภทเรื่อง:</span>
+                                    <span class="font-bold text-black whitespace-nowrap">ประเภทเรื่อง:</span>
                                     <span class="dotted-line pl-2">${ticket.issueType || '-'}</span>
                                 </div>
                             </div>
@@ -2076,72 +2649,92 @@
                         </div>
 
                         <div class="mb-6">
-                            <h2 class="text-[12px] font-bold text-sky-900 border-b pb-1 mb-2">รายละเอียดความเสียหาย / ลักษณะของปัญหา (เพิ่มเติม)</h2>
-                            <div class="text-[11px] pl-4 border-l-2 border-slate-300 leading-relaxed whitespace-pre-wrap text-gray-700 min-h-[60px]">${ticket.detail || '-'}</div>
+                            <h2 class="text-[11px] font-bold border-b border-black pb-1 mb-2 uppercase tracking-wide text-black">รายละเอียดความเสียหาย / ลักษณะของปัญหา</h2>
+                            <div class="text-[11px] pl-3 border-l-2 leading-relaxed whitespace-pre-wrap text-black min-h-[55px] flex flex-col justify-around" style="border-color:${ticket.category === 'ช่างซักรีด' ? '#7dd3fc' : ticket.category === 'ทีมผ้า' ? '#c4b5fd' : ticket.category === 'ช่างโรงงาน' ? '#fcd34d' : '#cbd5e1'};">${ticket.detail ? ticket.detail : (ticket.isTemplate ? '<div class="border-b border-dotted border-black h-4"></div><div class="border-b border-dotted border-black h-4"></div><div class="border-b border-dotted border-black h-4"></div>' : '-')}</div>
                         </div>
 
-                        ${(ticket.imageUrl_1 || ticket.imageUrl_2 || ticket.imageUrl_3) ? `
-                        <div class="mb-6 no-print">
-                            <h2 class="text-[12px] font-bold text-sky-900 border-b pb-1 mb-2">รูปภาพประกอบการแจ้งงาน (ดูผ่านหน้าเว็บ)</h2>
+                        <div class="mb-4">
+                            <h2 class="text-[11px] font-bold border-b border-black pb-1 mb-2 uppercase tracking-wide text-black">รูปภาพประกอบการแจ้งงาน</h2>
+                            ${(ticket.imageUrl_1 || ticket.imageUrl_2 || ticket.imageUrl_3) ? `
                             <div class="flex gap-4">
                                 ${ticket.imageUrl_1 ? `<img src="${ticket.imageUrl_1}" class="w-1/3 h-32 object-cover border rounded shadow-sm">` : ''}
                                 ${ticket.imageUrl_2 ? `<img src="${ticket.imageUrl_2}" class="w-1/3 h-32 object-cover border rounded shadow-sm">` : ''}
                                 ${ticket.imageUrl_3 ? `<img src="${ticket.imageUrl_3}" class="w-1/3 h-32 object-cover border rounded shadow-sm">` : ''}
                             </div>
-                        </div>` : ''}
+                            ` : `
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="h-24 border-2 border-dashed border-black rounded-lg flex flex-col items-center justify-center text-black bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-black mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                    <span class="text-[9px] font-medium text-black">กรอบรูปภาพที่ 1</span>
+                                </div>
+                                <div class="h-24 border-2 border-dashed border-black rounded-lg flex flex-col items-center justify-center text-black bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-black mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                    <span class="text-[9px] font-medium text-black">กรอบรูปภาพที่ 2</span>
+                                </div>
+                                <div class="h-24 border-2 border-dashed border-black rounded-lg flex flex-col items-center justify-center text-black bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-black mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                    <span class="text-[9px] font-medium text-black">กรอบรูปภาพที่ 3</span>
+                                </div>
+                            </div>
+                            `}
+                        </div>
                     </div>
 
                     <div class="print-footer border-t pt-4">
                         <div class="grid grid-cols-3 gap-6 text-xs">
-                            <div class="flex flex-col items-center justify-between border-r border-gray-100 pr-4 h-[120px]">
-                                <span class="font-bold text-gray-500 text-[10px] uppercase">ผู้แจ้งความประสงค์</span>
+                            <div class="flex flex-col items-center justify-between border-r border-black pr-4 h-[120px]">
+                                <span class="font-bold text-black text-[10px] uppercase">ผู้แจ้งความประสงค์</span>
                                 <div class="my-auto text-center">
                                     ${(ticket.signatureUrl) ? `
                                         <img src="${ticket.signatureUrl}" class="max-h-[50px] mx-auto object-contain">
                                     ` : `
                                         <div class="h-[40px]"></div>
                                     `}
-                                    <div class="font-semibold text-gray-800 mt-1">${ticket.reqName || '-'}</div>
+                                    <div class="font-semibold text-gray-800 mt-1">${ticket.reqName ? ticket.reqName : (ticket.isTemplate ? '<span class="dotted-line w-36 inline-block">&nbsp;</span>' : '-')}</div>
                                 </div>
-                                <span class="text-gray-400 text-[9px]">วันที่: ${ticket.reqDate || '-'}</span>
+                                <span class="text-black text-[9px]">วันที่: ${ticket.reqDate ? ticket.reqDate : (ticket.isTemplate ? '<span class="dotted-line w-28 inline-block">&nbsp;</span>' : '-')}</span>
                             </div>
 
-                            <div class="flex flex-col items-center justify-between border-r border-gray-100 px-2 h-[120px]">
-                                <span class="font-bold text-gray-500 text-[10px] uppercase">ผู้อนุมัติเอกสาร</span>
+                            <div class="flex flex-col items-center justify-between border-r border-black px-2 h-[120px]">
+                                <span class="font-bold text-black text-[10px] uppercase">ผู้อนุมัติเอกสาร</span>
                                 <div class="my-auto text-center">
-                                    ${(ticket.status === 'อนุมัติแล้ว' || ticket.status === 'เสร็จสิ้น') ? `
+                                    ${ticket.isTemplate ? `
+                                        <div class="h-[40px]"></div>
+                                        <div class="font-semibold text-gray-800"><span class="dotted-line w-36 inline-block">&nbsp;</span></div>
+                                    ` : (ticket.status === 'อนุมัติแล้ว' || ticket.status === 'เสร็จสิ้น') ? `
                                         <div class="text-green-600 font-bold border border-green-300 rounded px-2.5 py-1 text-[11px] bg-green-50 mb-1 inline-block"><i class="fa-solid fa-circle-check"></i> อนุมัติแล้ว</div>
                                         <div class="font-semibold text-gray-800">${ticket.approvedBy || 'ผู้อนุมัติระบบ'}</div>
                                     ` : ticket.status === 'ไม่อนุมัติ' ? `
                                         <div class="text-red-600 font-bold border border-red-300 rounded px-2.5 py-1 text-[11px] bg-red-50 mb-1 inline-block"><i class="fa-solid fa-circle-xmark"></i> ไม่อนุมัติ</div>
                                         <div class="font-semibold text-gray-800">${ticket.approvedBy || '-'}</div>
                                     ` : `
-                                        <div class="text-gray-400 italic text-[11px] border border-dashed rounded px-3 py-1.5 bg-gray-50">รอการตรวจสอบ</div>
+                                        <div class="text-black italic text-[11px] border border-dashed rounded px-3 py-1.5 bg-gray-50">รอการตรวจสอบ</div>
                                     `}
                                 </div>
-                                <span class="text-gray-400 text-[9px]">วันที่: ${ticket.approvedDate ? new Date(ticket.approvedDate).toLocaleDateString('th-TH') : '-'}</span>
+                                <span class="text-black text-[9px]">วันที่: ${ticket.approvedDate ? new Date(ticket.approvedDate).toLocaleDateString('th-TH') : (ticket.isTemplate ? '<span class="dotted-line w-28 inline-block">&nbsp;</span>' : '-')}</span>
                             </div>
 
                             <div class="flex flex-col items-center justify-between pl-4 h-[120px]">
-                                <span class="font-bold text-gray-500 text-[10px] uppercase">ช่างผู้รับดำเนินงาน</span>
+                                <span class="font-bold text-black text-[10px] uppercase">${ticket.category === 'ทีมผ้า' ? 'ทีมผ้าผู้รับดำเนินงาน' : ticket.category === 'ช่างโรงงาน' ? 'ช่างโรงงานผู้รับงาน' : 'ช่างผู้รับดำเนินงาน'}</span>
                                 <div class="my-auto text-center">
-                                    ${ticket.status === 'เสร็จสิ้น' ? `
+                                    ${ticket.isTemplate ? `
+                                        <div class="h-[40px]"></div>
+                                        <div class="font-semibold text-gray-800"><span class="dotted-line w-36 inline-block">&nbsp;</span></div>
+                                    ` : ticket.status === 'เสร็จสิ้น' ? `
                                         <div class="text-blue-600 font-bold border border-blue-300 rounded px-2.5 py-1 text-[11px] bg-blue-50 mb-1 inline-block"><i class="fa-solid fa-handshake"></i> เสร็จสิ้นแล้ว</div>
                                         <div class="font-semibold text-gray-800">${ticket.acceptedBy || '-'}</div>
                                     ` : ticket.acceptedBy ? `
-                                        <div class="text-yellow-600 font-bold border border-yellow-300 rounded px-2.5 py-1 text-[11px] bg-yellow-50 mb-1 inline-block">รับงานซ่อมแล้ว</div>
+                                        <div class="text-yellow-600 font-bold border border-yellow-300 rounded px-2.5 py-1 text-[11px] bg-yellow-50 mb-1 inline-block">รับงานแล้ว</div>
                                         <div class="font-semibold text-gray-800">${ticket.acceptedBy || '-'}</div>
                                     ` : `
-                                        <div class="text-gray-400 italic text-[11px] border border-dashed rounded px-3 py-1.5 bg-gray-50">รอช่างรับงาน</div>
+                                        <div class="text-black italic text-[11px] border border-dashed rounded px-3 py-1.5 bg-gray-50">รอรับงาน</div>
                                     `}
                                 </div>
-                                <span class="text-gray-400 text-[9px]">วันที่: ${ticket.acceptedDate ? new Date(ticket.acceptedDate).toLocaleDateString('th-TH') : '-'}</span>
+                                <span class="text-black text-[9px]">วันที่: ${ticket.acceptedDate ? new Date(ticket.acceptedDate).toLocaleDateString('th-TH') : (ticket.isTemplate ? '<span class="dotted-line w-28 inline-block">&nbsp;</span>' : '-')}</span>
                             </div>
                         </div>
 
-                        <div class="mt-6 pt-3 border-t border-gray-100 flex justify-end items-center text-[8px] text-gray-400">
-                            <div class="font-semibold">QMS-FM-37-020 (R02, 15/05/2023)</div>
-                        </div>
+                        <div class="mt-4 pt-2 border-t border-black flex justify-end items-center text-[8px] text-black"><div class="font-semibold">QMS-FM-37-020 (R02, 15/05/2023)</div></div>
                     </div>
                 </div>
             </div>
@@ -2153,14 +2746,101 @@
             printWindow.document.close();
         }
         
+
+        function previewTemplate(category, isRejected = false) {
+            const demoTickets = {
+                'ช่างซักรีด': {
+                    id: 'LDT-XXXXXX-XXX',
+                    category: 'ช่างซักรีด',
+                    jobType: '',
+                    status: isRejected ? 'ไม่อนุมัติ' : 'รอการตรวจสอบ',
+                    reqName: '',
+                    reqPhone: '',
+                    reqDept: '',
+                    reqBranch: '',
+                    reqDate: '',
+                    custName: '',
+                    custAddress: '',
+                    contactName: '',
+                    contactPosition: '',
+                    contactPhone: '',
+                    opDate: '',
+                    detail: '',
+                    signatureUrl: '',
+                    approvedBy: '',
+                    approvedDate: '',
+                    acceptedBy: '',
+                    acceptedDate: '',
+                    isTemplate: true
+                },
+                'ทีมผ้า': {
+                    id: 'LDT-XXXXXX-XXX',
+                    category: 'ทีมผ้า',
+                    jobType: '',
+                    fabricAmount: '',
+                    status: isRejected ? 'ไม่อนุมัติ' : 'รอการตรวจสอบ',
+                    reqName: '',
+                    reqPhone: '',
+                    reqDept: '',
+                    reqBranch: '',
+                    reqDate: '',
+                    custName: '',
+                    custAddress: '',
+                    contactName: '',
+                    contactPosition: '',
+                    contactPhone: '',
+                    opDate: '',
+                    detail: '',
+                    signatureUrl: '',
+                    approvedBy: '',
+                    approvedDate: '',
+                    acceptedBy: '',
+                    acceptedDate: '',
+                    isTemplate: true
+                },
+                'ช่างโรงงาน': {
+                    id: 'LDT-XXXXXX-XXX',
+                    category: 'ช่างโรงงาน',
+                    jobType: '',
+                    factoryCustomer: '',
+                    factoryMachineGroup: '',
+                    factoryMachineName: '',
+                    factoryMachineModel: '',
+                    factorySerialNo: '',
+                    shippingRequired: 'มีการจัดส่ง',
+                    shipName: '',
+                    shipPhone: '',
+                    shipAddress: '',
+                    shipDate: '',
+                    shipNote: '',
+                    status: isRejected ? 'ไม่อนุมัติ' : 'รอการตรวจสอบ',
+                    reqName: '',
+                    reqPhone: '',
+                    reqDept: '',
+                    reqBranch: '',
+                    reqDate: '',
+                    detail: '',
+                    signatureUrl: '',
+                    approvedBy: '',
+                    approvedDate: '',
+                    acceptedBy: '',
+                    acceptedDate: '',
+                    isTemplate: true
+                }
+            };
+
+            const mockTicket = demoTickets[category] || demoTickets['ช่างซักรีด'];
+            previewTicketA4(mockTicket);
+        }
+
         function renderApproveList() {
             const tbody = document.getElementById('approveTableBody');
             tbody.innerHTML = '';
             
             const filterCat = document.getElementById('approve-filter-category').value;
             
-            // กรองเฉพาะงานที่ "รอดำเนินการ"
-            let filtered = db.tickets.filter(t => t.status === 'รอดำเนินการ');
+            // กรองเฉพาะงานที่ "รอดำเนินการ" หรือ "รอการตรวจสอบ"
+            let filtered = db.tickets.filter(t => t.status === 'รอดำเนินการ' || t.status === 'รอการตรวจสอบ' || t.status === 'รออนุมัติ');
             
             // กรองตามประเภทแจ้งงาน
             if (filterCat !== 'ทั้งหมด') {
@@ -2176,7 +2856,7 @@
             filtered.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
             
             if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-gray-400 bg-white"><i class="fa-solid fa-check-double text-4xl mb-3 text-gray-300"></i><p>ไม่มีรายการแจ้งงานที่ต้องอนุมัติ</p></td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-black bg-white"><i class="fa-solid fa-check-double text-4xl mb-3 text-gray-300"></i><p>ไม่มีรายการแจ้งงานที่ต้องอนุมัติ</p></td></tr>';
                 return;
             }
             
@@ -2184,10 +2864,10 @@
                 tbody.innerHTML += `
                 <tr class="hover:bg-blue-50/50 transition-colors">
                     <td class="p-4 font-semibold text-blue-600 whitespace-nowrap">${ticket.id}</td>
-                    <td class="p-4 text-gray-500 whitespace-nowrap">${ticket.reqDate || '-'}</td>
+                    <td class="p-4 text-black whitespace-nowrap">${val(ticket.reqDate)}</td>
                     <td class="p-4">
-                        <div class="font-medium text-gray-800">${ticket.reqName || '-'}</div>
-                        <div class="text-xs text-gray-400">แผนก: ${ticket.reqDept || '-'} | สาขา: ${ticket.reqBranch || '-'}</div>
+                        <div class="font-medium text-gray-800">${val(ticket.reqName)}</div>
+                        <div class="text-xs text-black">แผนก: ${val(ticket.reqDept)} | สาขา: ${val(ticket.reqBranch)}</div>
                     </td>
                     <td class="p-4">
                         <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700">${ticket.category}</span>
@@ -2201,7 +2881,7 @@
         }
         
         function deleteTicket(ticketId) {
-            showConfirm('ลบประวัติแจ้งงาน', `คุณแน่ใจหรือไม่ที่จะลบเอกสาร <span class="font-bold text-red-500">${ticketId}</span> ?<br><span class="text-xs text-gray-500">ข้อมูลและโฟลเดอร์รูปภาพทั้งหมดจะถูกลบทิ้งอย่างถาวร</span>`, () => {
+            showConfirm('ลบประวัติแจ้งงาน', `คุณแน่ใจหรือไม่ที่จะลบเอกสาร <span class="font-bold text-red-500">${ticketId}</span> ?<br><span class="text-xs text-black">ข้อมูลและโฟลเดอร์รูปภาพทั้งหมดจะถูกลบทิ้งอย่างถาวร</span>`, () => {
                 showModalLoading('กำลังลบข้อมูล...', 'ระบบกำลังลบประวัติงานและจัดการลบโฟลเดอร์รูปภาพในระบบ');
                 fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'deleteTicket', ticketId: ticketId }) })
                 .then(r => r.json())
@@ -2226,7 +2906,7 @@
             const tbody = document.getElementById('customerTableBody');
             tbody.innerHTML = '';
             if(db.customers.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-gray-400 bg-gray-50">ไม่มีข้อมูลลูกค้า</td></tr>'; return;
+                tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-black bg-gray-50">ไม่มีข้อมูลลูกค้า</td></tr>'; return;
             }
             db.customers.forEach(c => {
                 tbody.innerHTML += `<tr class="hover:bg-blue-50 transition-colors">
@@ -2309,28 +2989,28 @@
             const rLoc = document.getElementById('list-locations'); rLoc.innerHTML = '';
             db.dropdowns.locations.forEach((item, i) => {
                 rLoc.innerHTML += `<li class="flex justify-between items-center p-2 bg-gray-50 border rounded-lg hover:border-gray-300 transition-colors">
-                    <span class="text-sm font-medium text-gray-700">${item}</span>
+                    <span class="text-sm font-medium text-black">${item}</span>
                     <button onclick="removeDropdownItem('locations', ${i})" class="text-red-400 hover:text-red-600 p-1"><i class="fa-solid fa-times"></i></button>
                 </li>`;
             });
             const rIss = document.getElementById('list-issueTypes'); rIss.innerHTML = '';
             db.dropdowns.issueTypes.forEach((item, i) => {
                 rIss.innerHTML += `<li class="flex justify-between items-center p-2 bg-gray-50 border rounded-lg hover:border-gray-300 transition-colors">
-                    <span class="text-sm font-medium text-gray-700">${item}</span>
+                    <span class="text-sm font-medium text-black">${item}</span>
                     <button onclick="removeDropdownItem('issueTypes', ${i})" class="text-red-400 hover:text-red-600 p-1"><i class="fa-solid fa-times"></i></button>
                 </li>`;
             });
             const rDept = document.getElementById('list-departments'); if(rDept) rDept.innerHTML = '';
             if(db.dropdowns.departments) db.dropdowns.departments.forEach((item, i) => {
                 if(rDept) rDept.innerHTML += `<li class="flex justify-between items-center p-2 bg-gray-50 border rounded-lg hover:border-gray-300 transition-colors">
-                    <span class="text-sm font-medium text-gray-700">${item}</span>
+                    <span class="text-sm font-medium text-black">${item}</span>
                     <button onclick="removeDropdownItem('departments', ${i})" class="text-red-400 hover:text-red-600 p-1"><i class="fa-solid fa-times"></i></button>
                 </li>`;
             });
             const rBranch = document.getElementById('list-branches'); if(rBranch) rBranch.innerHTML = '';
             if(db.dropdowns.branches) db.dropdowns.branches.forEach((item, i) => {
                 if(rBranch) rBranch.innerHTML += `<li class="flex justify-between items-center p-2 bg-gray-50 border rounded-lg hover:border-gray-300 transition-colors">
-                    <span class="text-sm font-medium text-gray-700">${item}</span>
+                    <span class="text-sm font-medium text-black">${item}</span>
                     <button onclick="removeDropdownItem('branches', ${i})" class="text-red-400 hover:text-red-600 p-1"><i class="fa-solid fa-times"></i></button>
                 </li>`;
             });
@@ -2380,7 +3060,7 @@
             document.getElementById('userCount').innerText = data.length;
             
             if(data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-400">ไม่พบผู้ใช้งาน</td></tr>'; return;
+                tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-black">ไม่พบผู้ใช้งาน</td></tr>'; return;
             }
 
             data.forEach(user => {
@@ -2405,7 +3085,7 @@
                 <tr class="hover:bg-blue-50 transition-colors group">
                     <td class="p-3 whitespace-nowrap">
                         <div class="font-medium text-gray-800">${user.name}</div>
-                        <div class="text-xs text-gray-400">${user.email}</div>
+                        <div class="text-xs text-black">${user.email}</div>
                         ${user.branch ? `<div class="text-xs text-blue-500 mt-1"><i class="fa-solid fa-location-dot mr-1"></i> ${user.branch}</div>` : ''}
                     </td>
                     <td class="p-3 align-middle pr-8">${makeDropdown(deptOptions, user.dept, 'dept')}</td>
@@ -2817,14 +3497,16 @@
         let activeApproveTicketId = null;
 
         function previewApproveTicket(ticketId) {
-            const ticket = db.tickets.find(t => t.id === ticketId);
+            const ticket = (typeof ticketId === 'object' && ticketId !== null) ? ticketId : db.tickets.find(t => t.id === ticketId);
             if (!ticket) {
                 showModalError('ไม่พบข้อมูล', 'ไม่พบข้อมูลใบงานนี้ในระบบ');
                 return;
             }
-            
+            activeApproveTicketId = ticket.id;
+
+            const valPen = (v) => (v && v !== '-') ? `<span class="pen-blue">${v}</span>` : '';
             const formatThaiDate = (dateStr) => {
-                if (!dateStr || dateStr === '-') return '-';
+                if (!dateStr || dateStr === '-') return '';
                 try {
                     const parts = dateStr.split('-');
                     if (parts.length === 3) {
@@ -2842,129 +3524,173 @@
                 return dateStr;
             };
 
-            let detailsHtml = `
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-b pb-4">
-                    <div>
-                        <span class="text-xs text-gray-500 block">เลขที่เอกสาร</span>
-                        <span class="font-bold text-base text-blue-600">${ticket.id}</span>
+            let templateHtml = `
+            <div class="bg-white p-6 md:p-8 border border-gray-300 rounded-xl shadow-md font-['Sarabun'] text-black max-w-[210mm] mx-auto relative space-y-4">
+                <div class="watermark"></div>
+                ${ticket.status === 'ไม่อนุมัติ' ? `<div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10"><div class="text-red-600/75 text-5xl font-black border-8 border-red-600/75 rounded-2xl px-8 py-4 -rotate-12 whitespace-nowrap shadow-sm">ไม่อนุมัติใบงาน</div></div>` : ''}
+
+                <!-- HEADER -->
+                <div class="flex justify-between items-start pb-3 mb-3" style="border-bottom: 2px solid #000000;">
+                    <div class="flex items-center gap-3">
+                        <img src="https://lh3.googleusercontent.com/d/1kH8HErbms_U0xnoiJ7jlW7r79FK3hXeB" alt="Logo" class="h-12 w-12 object-contain">
+                        <div class="flex flex-col text-[10px] text-black leading-normal">
+                            <span class="font-bold text-black text-[11px]">บริษัท พีรพัฒน์ เทคโนโลยี จำกัด (มหาชน)</span>
+                            <span>406 ถนนรัชดาภิเษก แขวงสามเสนนอก</span>
+                            <span>เขตห้วยขวาง กรุงเทพฯ 10310</span>
+                        </div>
                     </div>
-                    <div>
-                        <span class="text-xs text-gray-500 block">วันที่แจ้งงาน</span>
-                        <span class="font-semibold text-gray-800">${ticket.reqDate || '-'}</span>
-                    </div>
-                    <div>
-                        <span class="text-xs text-gray-500 block">ผู้แจ้ง</span>
-                        <span class="font-semibold text-gray-800">${ticket.reqName || '-'}</span>
-                    </div>
-                    <div>
-                        <span class="text-xs text-gray-500 block">แผนก / สาขา</span>
-                        <span class="font-semibold text-gray-800">${ticket.reqDept || '-'} / ${ticket.reqBranch || '-'}</span>
-                    </div>
-                    <div>
-                        <span class="text-xs text-gray-500 block">เบอร์โทรศัพท์ผู้แจ้ง</span>
-                        <span class="font-semibold text-gray-800">${ticket.reqPhone || '-'}</span>
-                    </div>
-                    <div>
-                        <span class="text-xs text-gray-500 block">หมวดหมู่แจ้งงาน</span>
-                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700">${ticket.category}</span>
+                    <div class="text-right">
+                        <div class="text-xs font-semibold text-black">เลขที่เอกสาร</div>
+                        <div class="text-xs font-bold mt-0.5 pen-blue">${ticket.id}</div>
                     </div>
                 </div>
 
-                <div class="border-b pb-4">
-                    <h4 class="font-bold text-gray-800 mb-2">ประเภทของงาน</h4>
-                    <p class="font-semibold text-gray-700 bg-gray-50 p-2.5 rounded-lg border">${ticket.jobType || ticket.factoryServiceType || ticket.topic || '-'}</p>
-                    ${ticket.fabricAmount ? `<p class="mt-2 text-xs text-gray-600">จำนวนผ้า: <span class="font-bold text-gray-800">${ticket.fabricAmount} ชิ้น</span></p>` : ''}
+                <!-- DOCUMENT TITLE -->
+                <div class="text-center mb-4">
+                    <h1 class="text-lg font-bold text-black">
+                        ${ticket.category === 'ช่างซักรีด' ? 'ใบแจ้งงานบริการช่างซักรีด' : ticket.category === 'ทีมผ้า' ? 'ใบแจ้งงานบริการทีมผ้า' : ticket.category === 'ช่างโรงงาน' ? 'ใบแจ้งงานบริการช่างโรงงาน' : 'ใบแจ้งงานบริการเทคนิคช่าง'}
+                    </h1>
                 </div>
+
+                <!-- REQUESTER INFO -->
+                <div class="mb-4">
+                    <h2 class="text-[11px] font-bold border-b border-black pb-1 mb-2 uppercase tracking-wide text-black">ข้อมูลผู้แจ้งงาน</h2>
+                    <div class="grid grid-cols-2 gap-y-1.5 text-[11px]">
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">ชื่อ-นามสกุลผู้แจ้ง:</span><span class="dotted-line pl-2">${valPen(ticket.reqName)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">เบอร์ติดต่อ:</span><span class="dotted-line pl-2">${valPen(ticket.reqPhone)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">หน่วยงาน/แผนก:</span><span class="dotted-line pl-2">${valPen(ticket.reqDept)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">ศูนย์สาขา:</span><span class="dotted-line pl-2">${valPen(ticket.reqBranch)}</span></div>
+                        <div class="flex items-center col-span-2"><span class="font-bold text-black whitespace-nowrap">วันที่แจ้งงาน:</span><span class="dotted-line pl-2">${valPen(ticket.reqDate)}</span></div>
+                    </div>
+                </div>
+
+                <!-- JOB TYPE SECTION -->
+                <div class="mb-4">
+                    <h2 class="text-[11px] font-bold border-b border-black pb-1 mb-2 uppercase tracking-wide flex items-center text-black">
+                        <span class="whitespace-nowrap">ประเภทของงาน:</span>
+                        <span class="dotted-line pl-2 font-bold pen-blue text-[11px]">${valPen(ticket.jobType || ticket.factoryServiceType || ticket.topic)}</span>
+                    </h2>
+                    ${(ticket.fabricAmount || (ticket.category === 'ช่างโรงงาน' && ticket.factoryMachineGroup)) ? `
+                    <div class="text-[11px] flex flex-col gap-1.5 mt-1.5">
+                        ${ticket.fabricAmount ? `<div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">จำนวนผ้าที่ส่งตัวอย่าง:</span><span class="dotted-line pl-2">${ticket.fabricAmount} ชิ้น</span></div>` : ''}
+                        ${ticket.category === 'ช่างโรงงาน' && ticket.factoryMachineGroup ? `<div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">กลุ่มเครื่องจักร:</span><span class="dotted-line pl-2">${ticket.factoryMachineGroup}</span></div>` : ''}
+                    </div>
+                    ` : ''}
+                </div>
+
+                <!-- LOCATION / DETAILS SECTION -->
+                <div class="mb-4">
+                    <h2 class="text-[11px] font-bold border-b border-black pb-1 mb-2 uppercase tracking-wide text-black">
+                        ${ticket.category === 'ช่างซักรีด' || ticket.category === 'ทีมผ้า' ? 'ข้อมูลสถานที่และผู้ติดต่อหน้างาน' : ticket.category === 'ช่างโรงงาน' ? 'ข้อมูลเครื่องจักรและการจัดส่ง' : 'สถานที่ปฏิบัติงาน'}
+                    </h2>
+                    ${(ticket.category === 'ช่างซักรีด' || ticket.category === 'ทีมผ้า') ? `
+                    <div class="grid grid-cols-2 gap-y-1.5 text-[11px]">
+                        <div class="flex items-center col-span-2"><span class="font-bold text-black whitespace-nowrap">ชื่อลูกค้า/สถานที่:</span><span class="dotted-line pl-2">${valPen(ticket.custName)}</span></div>
+                        <div class="flex items-center col-span-2"><span class="font-bold text-black whitespace-nowrap">ที่อยู่ลูกค้า:</span><span class="dotted-line pl-2">${valPen(ticket.custAddress)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">ผู้ติดต่อหน้างาน:</span><span class="dotted-line pl-2">${valPen(ticket.contactName)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">ตำแหน่งผู้ติดต่อ:</span><span class="dotted-line pl-2">${valPen(ticket.contactPosition)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">เบอร์ติดต่อหน้างาน:</span><span class="dotted-line pl-2">${valPen(ticket.contactPhone)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">วันที่ต้องการให้ดำเนินการ:</span><span class="dotted-line pl-2">${formatThaiDate(ticket.opDate)}</span></div>
+                    </div>
+                    ` : ''}
+
+                    ${(ticket.category === 'ช่างโรงงาน') ? `
+                    <div class="grid grid-cols-2 gap-y-1.5 text-[11px]">
+                        <div class="flex items-center col-span-2"><span class="font-bold text-black whitespace-nowrap">ชื่อลูกค้าผู้สั่งประกอบ:</span><span class="dotted-line pl-2">${valPen(ticket.factoryCustomer)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">กลุ่มเครื่องจักร:</span><span class="dotted-line pl-2">${ticket.factoryMachineGroup || '-'}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">ชื่อเครื่องจักร:</span><span class="dotted-line pl-2">${valPen(ticket.factoryMachineName)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">รุ่นเครื่องจักร:</span><span class="dotted-line pl-2">${valPen(ticket.factoryMachineModel)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">Serial No:</span><span class="dotted-line pl-2">${valPen(ticket.factorySerialNo)}</span></div>
+                        <div class="flex items-center col-span-2"><span class="font-bold text-black whitespace-nowrap">การจัดส่งสินค้า:</span><span class="dotted-line pl-2">${valPen(ticket.shippingRequired)}</span></div>
+                        ${ticket.shippingRequired === 'มีการจัดส่ง' ? `
+                        <div class="flex items-center col-span-2"><span class="font-bold text-black whitespace-nowrap">ส่งถึง (ชื่อผู้รับ):</span><span class="dotted-line pl-2">${ticket.shipName || '-'} (${ticket.shipPhone || '-'})</span></div>
+                        <div class="flex items-center col-span-2"><span class="font-bold text-black whitespace-nowrap">สถานที่จัดส่ง:</span><span class="dotted-line pl-2">${valPen(ticket.shipAddress)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">วันที่ส่งสินค้า:</span><span class="dotted-line pl-2">${formatThaiDate(ticket.shipDate)}</span></div>
+                        <div class="flex items-center"><span class="font-bold text-black whitespace-nowrap">หมายเหตุการจัดส่ง:</span><span class="dotted-line pl-2">${valPen(ticket.shipNote)}</span></div>
+                        ` : ''}
+                    </div>
+                    ` : ''}
+                </div>
+
+                <!-- DETAILS -->
+                <div class="mb-6">
+                    <h2 class="text-[11px] font-bold border-b border-black pb-1 mb-2 uppercase tracking-wide text-black">รายละเอียดความเสียหาย / ลักษณะของปัญหา</h2>
+                    <div class="text-[11px] leading-relaxed whitespace-pre-wrap text-black min-h-[55px]">
+                        ${ticket.detail ? `<span class="pen-blue">${ticket.detail}</span>` : `
+                        <div class="space-y-3 pt-1">
+                            <div class="border-b border-dotted border-black h-3"></div>
+                            <div class="border-b border-dotted border-black h-3"></div>
+                            <div class="border-b border-dotted border-black h-3"></div>
+                        </div>
+                        `}
+                    </div>
+                </div>
+
+                <!-- IMAGES -->
+                <div class="mb-4">
+                    <h2 class="text-[11px] font-bold border-b border-black pb-1 mb-2 uppercase tracking-wide text-black">รูปภาพประกอบการแจ้งงาน</h2>
+                    ${(ticket.imageUrl_1 || ticket.imageUrl_2 || ticket.imageUrl_3) ? `
+                    <div class="flex gap-4">
+                        ${ticket.imageUrl_1 ? `<a href="${ticket.imageUrl_1}" target="_blank" class="w-1/3 h-28 border rounded overflow-hidden block"><img src="${ticket.imageUrl_1}" class="w-full h-full object-cover"></a>` : ''}
+                        ${ticket.imageUrl_2 ? `<a href="${ticket.imageUrl_2}" target="_blank" class="w-1/3 h-28 border rounded overflow-hidden block"><img src="${ticket.imageUrl_2}" class="w-full h-full object-cover"></a>` : ''}
+                        ${ticket.imageUrl_3 ? `<a href="${ticket.imageUrl_3}" target="_blank" class="w-1/3 h-28 border rounded overflow-hidden block"><img src="${ticket.imageUrl_3}" class="w-full h-full object-cover"></a>` : ''}
+                    </div>
+                    ` : `
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="h-20 border-2 border-dashed border-black rounded-lg flex flex-col items-center justify-center text-black bg-white">
+                            <span class="text-[9px] font-medium text-black">กรอบรูปภาพที่ 1</span>
+                        </div>
+                        <div class="h-20 border-2 border-dashed border-black rounded-lg flex flex-col items-center justify-center text-black bg-white">
+                            <span class="text-[9px] font-medium text-black">กรอบรูปภาพที่ 2</span>
+                        </div>
+                        <div class="h-20 border-2 border-dashed border-black rounded-lg flex flex-col items-center justify-center text-black bg-white">
+                            <span class="text-[9px] font-medium text-black">กรอบรูปภาพที่ 3</span>
+                        </div>
+                    </div>
+                    `}
+                </div>
+
+                <!-- SIGNATURES FOOTER -->
+                <div class="border-t border-black pt-4">
+                    <div class="grid grid-cols-3 gap-6 text-xs">
+                        <div class="flex flex-col items-center justify-between border-r border-black pr-4 h-[110px]">
+                            <span class="font-bold text-black text-[10px] uppercase">ผู้แจ้งความประสงค์</span>
+                            <div class="my-auto text-center">
+                                ${(ticket.signatureUrl) ? `<img src="${ticket.signatureUrl}" class="max-h-[45px] mx-auto object-contain">` : `<div class="h-[35px]"></div>`}
+                                <div class="font-semibold pen-blue mt-1">${ticket.reqName ? ticket.reqName : '-'}</div>
+                            </div>
+                            <span class="text-black text-[9px]">วันที่: ${ticket.reqDate ? ticket.reqDate : '-'}</span>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-between border-r border-black px-2 h-[110px]">
+                            <span class="font-bold text-black text-[10px] uppercase">ผู้อนุมัติเอกสาร</span>
+                            <div class="my-auto text-center">
+                                <div class="text-black italic text-[11px] border border-dashed rounded px-3 py-1.5 bg-gray-50">รอการตรวจสอบ</div>
+                            </div>
+                            <span class="text-black text-[9px]">วันที่: -</span>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-between pl-4 h-[110px]">
+                            <span class="font-bold text-black text-[10px] uppercase">${ticket.category === 'ทีมผ้า' ? 'ทีมผ้าผู้รับดำเนินงาน' : ticket.category === 'ช่างโรงงาน' ? 'ช่างโรงงานผู้รับงาน' : 'ช่างผู้รับดำเนินงาน'}</span>
+                            <div class="my-auto text-center">
+                                <div class="text-black italic text-[11px] border border-dashed rounded px-3 py-1.5 bg-gray-50">รอรับงาน</div>
+                            </div>
+                            <span class="text-black text-[9px]">วันที่: -</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-2 border-t border-black flex justify-end items-center text-[8px] text-black"><div class="font-semibold">QMS-FM-37-020 (R02, 15/05/2023)</div></div>
+                </div>
+            </div>
             `;
 
-            if (ticket.category === 'ช่างซักรีด' || ticket.category === 'ทีมผ้า') {
-                detailsHtml += `
-                    <div class="border-b pb-4">
-                        <h4 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-map-location-dot text-green-600 mr-1"></i> สถานที่ดำเนินงาน</h4>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-green-50/20 p-3 rounded-lg border border-green-100">
-                            <div class="md:col-span-2"><strong>ชื่อลูกค้า/สถานที่:</strong> ${ticket.custName || '-'}</div>
-                            <div class="md:col-span-2"><strong>ที่อยู่ลูกค้า:</strong> ${ticket.custAddress || '-'}</div>
-                            <div><strong>ผู้ติดต่อหน้างาน:</strong> ${ticket.contactName || '-'} (${ticket.contactPosition || '-'})</div>
-                            <div><strong>เบอร์ติดต่อหน้างาน:</strong> ${ticket.contactPhone || '-'}</div>
-                            <div class="md:col-span-2"><strong>วันที่ต้องการให้ดำเนินการ:</strong> ${formatThaiDate(ticket.opDate)}</div>
-                        </div>
-                    </div>
-                `;
-            } else if (ticket.category === 'ช่างโรงงาน') {
-                detailsHtml += `
-                    <div class="border-b pb-4">
-                        <h4 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-helmet-safety text-orange-600 mr-1"></i> รายละเอียดเครื่องจักร</h4>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-orange-50/20 p-3 rounded-lg border border-orange-100">
-                            <div class="md:col-span-2"><strong>ชื่อลูกค้าผู้สั่งประกอบ:</strong> ${ticket.factoryCustomer || '-'}</div>
-                            <div><strong>กลุ่มเครื่องจักร:</strong> ${ticket.factoryMachineGroup || '-'}</div>
-                            <div><strong>ชื่อเครื่องจักร:</strong> ${ticket.factoryMachineName || '-'}</div>
-                            <div><strong>รุ่นเครื่องจักร:</strong> ${ticket.factoryMachineModel || '-'}</div>
-                            <div><strong>Serial No:</strong> ${ticket.factorySerialNo || '-'}</div>
-                            <div class="md:col-span-2"><strong>การจัดส่งสินค้า:</strong> ${ticket.shippingRequired || '-'}</div>
-                            
-                            ${ticket.shippingRequired === 'มีการจัดส่ง' ? `
-                                <div class="md:col-span-2 border-t pt-2 mt-1">
-                                    <strong>รายละเอียดการจัดส่ง:</strong>
-                                    <div class="mt-1 space-y-1">
-                                        <div><strong>ผู้รับ:</strong> ${ticket.shipName || '-'} (${ticket.shipPhone || '-'})</div>
-                                        <div><strong>สถานที่จัดส่ง:</strong> ${ticket.shipAddress || '-'}</div>
-                                        <div><strong>วันที่ส่งสินค้า:</strong> ${formatThaiDate(ticket.shipDate)}</div>
-                                        <div><strong>หมายเหตุ:</strong> ${ticket.shipNote || '-'}</div>
-                                    </div>
-                                </div>
-                            ` : ''}
-                        </div>
-                    </div>
-                `;
-            } else {
-                detailsHtml += `
-                    <div class="border-b pb-4">
-                        <h4 class="font-bold text-gray-800 mb-3">รายละเอียดสถานที่</h4>
-                        <div class="bg-gray-50 p-3 rounded-lg border text-xs">
-                            <strong>สถานที่ปฏิบัติงาน:</strong> ${ticket.location || '-'}
-                        </div>
-                    </div>
-                `;
-            }
-
-            detailsHtml += `
-                <div class="border-b pb-4">
-                    <h4 class="font-bold text-gray-800 mb-2">รายละเอียดความเสียหาย / ลักษณะของปัญหา (เพิ่มเติม)</h4>
-                    <div class="bg-slate-50 p-4 rounded-lg border text-gray-700 whitespace-pre-wrap leading-relaxed">${ticket.detail || '-'}</div>
-                </div>
-            `;
-
-            if (ticket.imageUrl_1 || ticket.imageUrl_2 || ticket.imageUrl_3) {
-                detailsHtml += `
-                    <div class="border-b pb-4">
-                        <h4 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-images text-blue-500 mr-1"></i> รูปภาพประกอบ</h4>
-                        <div class="flex flex-wrap gap-3">
-                            ${ticket.imageUrl_1 ? `<a href="${ticket.imageUrl_1}" target="_blank" class="w-24 h-24 border rounded overflow-hidden hover:opacity-80 transition-opacity"><img src="${ticket.imageUrl_1}" class="w-full h-full object-cover"></a>` : ''}
-                            ${ticket.imageUrl_2 ? `<a href="${ticket.imageUrl_2}" target="_blank" class="w-24 h-24 border rounded overflow-hidden hover:opacity-80 transition-opacity"><img src="${ticket.imageUrl_2}" class="w-full h-full object-cover"></a>` : ''}
-                            ${ticket.imageUrl_3 ? `<a href="${ticket.imageUrl_3}" target="_blank" class="w-24 h-24 border rounded overflow-hidden hover:opacity-80 transition-opacity"><img src="${ticket.imageUrl_3}" class="w-full h-full object-cover"></a>` : ''}
-                        </div>
-                    </div>
-                `;
-            }
-
-            detailsHtml += `
-                <div>
-                    <h4 class="font-bold text-gray-800 mb-2">ลายเซ็นผู้แจ้งงาน</h4>
-                    <div class="border rounded-lg bg-gray-50 p-4 inline-block">
-                        ${ticket.signatureUrl ? `<img src="${ticket.signatureUrl}" class="max-h-[60px] object-contain">` : '<span class="text-xs text-gray-400 italic">ไม่มีลายเซ็น</span>'}
-                        <div class="text-xs text-gray-500 mt-2 text-center border-t pt-1 font-semibold">${ticket.reqName || '-'}</div>
-                    </div>
-                </div>
-            `;
-
-            document.getElementById('approvePreviewContent').innerHTML = detailsHtml;
+            document.getElementById('approvePreviewContent').innerHTML = templateHtml;
 
             // Set up button actions
             document.getElementById('modal-btn-approve').onclick = () => openAssignJobModal(ticketId);
             document.getElementById('modal-btn-return').onclick = () => openReturnModal(ticketId);
             document.getElementById('modal-btn-reject').onclick = () => openRejectModal(ticketId);
 
-            // Show modal
             const modal = document.getElementById('approvePreviewModal');
             modal.classList.remove('hidden');
             setTimeout(() => {
@@ -2986,7 +3712,7 @@
 
         function openAssignJobModal(ticketId) {
             activeApproveTicketId = ticketId;
-            const ticket = db.tickets.find(t => t.id === ticketId);
+            const ticket = (typeof ticketId === 'object' && ticketId !== null) ? ticketId : db.tickets.find(t => t.id === ticketId);
             if (!ticket) return;
 
             const category = ticket.category;
@@ -3016,7 +3742,7 @@
                             <input type="checkbox" name="assignWorkerCheckbox" value="${user.id}" class="w-5 h-5 accent-green-600 rounded">
                             <div class="text-sm">
                                 <span class="font-semibold text-gray-800">${user.name}</span>
-                                <span class="text-xs text-gray-500 block">ตำแหน่ง/สิทธิ์: ${user.role} | แผนก: ${user.dept || '-'}</span>
+                                <span class="text-xs text-black block">ตำแหน่ง/สิทธิ์: ${user.role} | แผนก: ${user.dept || '-'}</span>
                             </div>
                         </label>
                     `;
@@ -3225,7 +3951,7 @@
             );
             
             if (returned.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-gray-400 bg-white"><i class="fa-solid fa-circle-check text-4xl mb-3 text-gray-300"></i><p>ไม่มีรายการแจ้งงานที่ต้องแก้ไข</p></td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-black bg-white"><i class="fa-solid fa-circle-check text-4xl mb-3 text-gray-300"></i><p>ไม่มีรายการแจ้งงานที่ต้องแก้ไข</p></td></tr>';
                 return;
             }
             
@@ -3235,10 +3961,10 @@
                 tbody.innerHTML += `
                 <tr class="hover:bg-yellow-50/30 transition-colors">
                     <td class="p-4 font-semibold text-blue-600 whitespace-nowrap">${ticket.id}</td>
-                    <td class="p-4 text-gray-500 whitespace-nowrap">${ticket.reqDate || '-'}</td>
+                    <td class="p-4 text-black whitespace-nowrap">${val(ticket.reqDate)}</td>
                     <td class="p-4">
-                        <div class="font-medium text-gray-800">${ticket.reqName || '-'}</div>
-                        <div class="text-xs text-gray-400">แผนก: ${ticket.reqDept || '-'} | สาขา: ${ticket.reqBranch || '-'}</div>
+                        <div class="font-medium text-gray-800">${val(ticket.reqName)}</div>
+                        <div class="text-xs text-black">แผนก: ${val(ticket.reqDept)} | สาขา: ${val(ticket.reqBranch)}</div>
                     </td>
                     <td class="p-4 text-red-600 font-medium max-w-xs" title="${ticket.returnDetails || ''}">${ticket.returnDetails || '-'}</td>
                     <td class="p-4 text-center whitespace-nowrap">
@@ -3249,7 +3975,7 @@
         }
 
         function openEditTicketForm(ticketId) {
-            const ticket = db.tickets.find(t => t.id === ticketId);
+            const ticket = (typeof ticketId === 'object' && ticketId !== null) ? ticketId : db.tickets.find(t => t.id === ticketId);
             if (!ticket) return;
 
             openTicketForm(ticket.category);
@@ -3354,7 +4080,7 @@
             );
             
             if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-gray-400 bg-white"><i class="fa-solid fa-handshake text-4xl mb-3 text-gray-300"></i><p>ไม่มีงานรอให้คุณกดรับในขณะนี้</p></td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-black bg-white"><i class="fa-solid fa-handshake text-4xl mb-3 text-gray-300"></i><p>ไม่มีงานรอให้คุณกดรับในขณะนี้</p></td></tr>';
                 return;
             }
             
@@ -3364,10 +4090,10 @@
                 tbody.innerHTML += `
                 <tr class="hover:bg-blue-50/50 transition-colors">
                     <td class="p-4 font-semibold text-blue-600 whitespace-nowrap">${ticket.id}</td>
-                    <td class="p-4 text-gray-500 whitespace-nowrap">${ticket.reqDate || '-'}</td>
+                    <td class="p-4 text-black whitespace-nowrap">${val(ticket.reqDate)}</td>
                     <td class="p-4">
-                        <div class="font-medium text-gray-800">${ticket.reqName || '-'}</div>
-                        <div class="text-xs text-gray-400">แผนก: ${ticket.reqDept || '-'} | สาขา: ${ticket.reqBranch || '-'}</div>
+                        <div class="font-medium text-gray-800">${val(ticket.reqName)}</div>
+                        <div class="text-xs text-black">แผนก: ${val(ticket.reqDept)} | สาขา: ${val(ticket.reqBranch)}</div>
                     </td>
                     <td class="p-4">
                         <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700">${ticket.category}</span>
